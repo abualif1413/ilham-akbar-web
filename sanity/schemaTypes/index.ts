@@ -1,0 +1,24 @@
+import { type SchemaTypeDefinition } from "sanity";
+import { heroContentSchema } from "./hero-content-schema";
+import { ctaSchema } from "./cta-schema";
+import { impactStripSchema } from "./impact-strip-schema";
+import { experienceSchema } from "./experience-schema";
+import { selectedExperienceSchema } from "./selected-experience-schema";
+import { pageSchema } from "./page-schema";
+import { pageHeadingSchema } from "./page-heading-schema";
+import { detailExperienceSchema } from "./detail-experience-schema";
+import { caseStudySchema } from "./case-study-schema";
+
+export const schema: { types: SchemaTypeDefinition[] } = {
+  types: [
+    heroContentSchema,
+    ctaSchema,
+    impactStripSchema,
+    experienceSchema,
+    selectedExperienceSchema,
+    detailExperienceSchema,
+    pageSchema,
+    pageHeadingSchema,
+    caseStudySchema,
+  ],
+};

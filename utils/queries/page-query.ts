@@ -1,0 +1,79 @@
+import { sanityFetch } from "@/sanity/lib/live";
+import { defineQuery } from "next-sanity";
+
+const PAGE_QUERY = defineQuery(`
+*[_type == "page" && title == $title][0]{
+  _id,
+  title,
+  components[]->{
+    _id,
+    _type,
+    _type == "heroContent" => {
+      siteWideTitle,
+      heroText,
+      heroDescription,
+      heroCTA[]{
+        _key,
+        heroCtaLabel,
+        heroCtaUrl,
+        heroCtaType
+      }
+    },
+    _type == "impactStrip" => {
+      title,
+      impactList[]{
+        _key,
+        impactValue,
+        impactDescription
+      }
+    },
+    _type == "selectedExperience" => {
+      title,
+      experiences[]->{
+        _id,
+        title,
+        from,
+        until,
+        company,
+        via,
+        role,
+        brief,
+        bulletPoints,
+        skills,
+        locationDescription
+      }
+    },
+    _type == "pageHeading" => {
+      heading,
+      subHeading
+    },
+    _type == "detailExperience" => {
+      title,
+      experiences[]->{
+        _id,
+        title,
+        from,
+        until,
+        company,
+        via,
+        role,
+        brief,
+        bulletPoints,
+        skills,
+        locationDescription
+      }
+    }
+  }
+}
+`);
+
+export const pageQuery = async (pageTitle: string) => {
+  const { data } = await sanityFetch({
+    query: PAGE_QUERY,
+    params: {
+      title: pageTitle,
+    },
+  });
+
+  return data;
+};
