@@ -1,6 +1,6 @@
 export const CONTENT_SECTION_ID = "content_section";
 export const MAX_CASE_STUDY_ITEMS = 6;
-export const BASE_URL = "https://fun-workplace-designer.vercel.app";
+export const BASE_URL = "https://ilham-akbar-web.vercel.app";
 export const OG_IMAGE = [
   {
     url: "/og-default.png",
