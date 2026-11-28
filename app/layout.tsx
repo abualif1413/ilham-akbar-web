@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  verification: { google: "your-code-here" },
+  verification: { google: "81N-103Vd2V70aAJuieFTCxKY7CSOD5d1UMUXYj92Lo" },
 };
 
 const inter = Inter({
