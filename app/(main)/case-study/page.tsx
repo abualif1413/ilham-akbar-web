@@ -40,8 +40,6 @@ async function CaseStudyContent({
     return redirect("/404");
   }
 
-  console.log("currpage", currentPage, countCaseStudies);
-
   return (
     <CaseStudy
       caseStudies={stegaClean(caseStudies)}

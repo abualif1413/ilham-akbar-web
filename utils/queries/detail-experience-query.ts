@@ -3,7 +3,12 @@ import { defineQuery } from "next-sanity";
 
 const DETAIL_EXPERIENCE_QUERY = defineQuery(`
 *[_type == "experience" && _id == $experienceId][0]{
-  ...
+  ...,
+  relatedCaseStudy -> {
+    _id,
+    title,
+    subTitle
+  }
 }
 `);
 

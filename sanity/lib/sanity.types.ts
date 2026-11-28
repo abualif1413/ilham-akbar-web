@@ -21,6 +21,157 @@ type ArrayOf<T> = Array<
 >;
 
 // Source: schema.json
+export type PageHeading = {
+  _id: string;
+  _type: "pageHeading";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heading?: string;
+  subHeading?: string;
+};
+
+export type HeroContentReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "heroContent";
+};
+
+export type ImpactStripReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "impactStrip";
+};
+
+export type SelectedExperienceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "selectedExperience";
+};
+
+export type SelectedCaseStudyReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "selectedCaseStudy";
+};
+
+export type DetailExperienceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "detailExperience";
+};
+
+export type PageHeadingReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "pageHeading";
+};
+
+export type Page = {
+  _id: string;
+  _type: "page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  components?: ArrayOf<
+    | HeroContentReference
+    | ImpactStripReference
+    | SelectedExperienceReference
+    | SelectedCaseStudyReference
+    | DetailExperienceReference
+    | PageHeadingReference
+  >;
+};
+
+export type ExperienceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "experience";
+};
+
+export type DetailExperience = {
+  _id: string;
+  _type: "detailExperience";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  experiences?: Array<
+    {
+      _key: string;
+    } & ExperienceReference
+  >;
+};
+
+export type CaseStudyReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "caseStudy";
+};
+
+export type SelectedCaseStudy = {
+  _id: string;
+  _type: "selectedCaseStudy";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  caseStudies?: Array<
+    {
+      _key: string;
+    } & CaseStudyReference
+  >;
+};
+
+export type SelectedExperience = {
+  _id: string;
+  _type: "selectedExperience";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  experiences?: Array<
+    {
+      _key: string;
+    } & ExperienceReference
+  >;
+};
+
+export type Experience = {
+  _id: string;
+  _type: "experience";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  from?: string;
+  until?: string;
+  company?: string;
+  via?: string;
+  role?: string;
+  brief?: string;
+  locationDescription?: string;
+  bulletPoints?: Array<string>;
+  skills?: Array<string>;
+  impactBoards?: Array<{
+    metric?: string;
+    headline?: string;
+    hook?: string;
+    category?: string;
+    _key: string;
+  }>;
+  relatedCaseStudy?: CaseStudyReference;
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -69,6 +220,7 @@ export type CaseStudy = {
     };
     _key: string;
   }>;
+  relatedCaseStudy?: CaseStudyReference;
 };
 
 export type SanityImageCrop = {
@@ -85,127 +237,6 @@ export type SanityImageHotspot = {
   y?: number;
   height?: number;
   width?: number;
-};
-
-export type PageHeading = {
-  _id: string;
-  _type: "pageHeading";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  heading?: string;
-  subHeading?: string;
-};
-
-export type HeroContentReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "heroContent";
-};
-
-export type ImpactStripReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "impactStrip";
-};
-
-export type SelectedExperienceReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "selectedExperience";
-};
-
-export type DetailExperienceReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "detailExperience";
-};
-
-export type PageHeadingReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "pageHeading";
-};
-
-export type Page = {
-  _id: string;
-  _type: "page";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  components?: ArrayOf<
-    | HeroContentReference
-    | ImpactStripReference
-    | SelectedExperienceReference
-    | DetailExperienceReference
-    | PageHeadingReference
-  >;
-};
-
-export type ExperienceReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "experience";
-};
-
-export type DetailExperience = {
-  _id: string;
-  _type: "detailExperience";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  experiences?: Array<
-    {
-      _key: string;
-    } & ExperienceReference
-  >;
-};
-
-export type SelectedExperience = {
-  _id: string;
-  _type: "selectedExperience";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  experiences?: Array<
-    {
-      _key: string;
-    } & ExperienceReference
-  >;
-};
-
-export type Experience = {
-  _id: string;
-  _type: "experience";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  from?: string;
-  until?: string;
-  company?: string;
-  via?: string;
-  role?: string;
-  brief?: string;
-  locationDescription?: string;
-  bulletPoints?: Array<string>;
-  skills?: Array<string>;
-  impactBoards?: Array<{
-    metric?: string;
-    headline?: string;
-    hook?: string;
-    category?: string;
-    _key: string;
-  }>;
 };
 
 export type ImpactStrip = {
@@ -355,21 +386,24 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
-  | SanityImageAssetReference
-  | CaseStudy
-  | SanityImageCrop
-  | SanityImageHotspot
   | PageHeading
   | HeroContentReference
   | ImpactStripReference
   | SelectedExperienceReference
+  | SelectedCaseStudyReference
   | DetailExperienceReference
   | PageHeadingReference
   | Page
   | ExperienceReference
   | DetailExperience
+  | CaseStudyReference
+  | SelectedCaseStudy
   | SelectedExperience
   | Experience
+  | SanityImageAssetReference
+  | CaseStudy
+  | SanityImageCrop
+  | SanityImageHotspot
   | ImpactStrip
   | Cta
   | HeroContent
@@ -427,6 +461,7 @@ export type CASE_STUDIES_QUERY_RESULT = Array<{
     };
     _key: string;
   }>;
+  relatedCaseStudy?: CaseStudyReference;
 }>;
 
 // Source: utils/queries/case-study-query.ts
@@ -436,7 +471,7 @@ export type CASE_STUDIES_COUNT_QUERY_RESULT = number;
 
 // Source: utils/queries/detail-case-study-query.ts
 // Variable: DETAIL_CASE_STUDY_QUERY
-// Query: *[_type == "caseStudy" && _id == $caseStudyId][0]{  ...}
+// Query: *[_type == "caseStudy" && _id == $caseStudyId][0]{  ...,  relatedCaseStudy -> {    _id,    title,    subTitle  }}
 export type DETAIL_CASE_STUDY_QUERY_RESULT = {
   _id: string;
   _type: "caseStudy";
@@ -478,11 +513,16 @@ export type DETAIL_CASE_STUDY_QUERY_RESULT = {
     };
     _key: string;
   }>;
+  relatedCaseStudy: {
+    _id: string;
+    title: string | null;
+    subTitle: string | null;
+  } | null;
 } | null;
 
 // Source: utils/queries/detail-experience-query.ts
 // Variable: DETAIL_EXPERIENCE_QUERY
-// Query: *[_type == "experience" && _id == $experienceId][0]{  ...}
+// Query: *[_type == "experience" && _id == $experienceId][0]{  ...,  relatedCaseStudy -> {    _id,    title,    subTitle  }}
 export type DETAIL_EXPERIENCE_QUERY_RESULT = {
   _id: string;
   _type: "experience";
@@ -506,15 +546,49 @@ export type DETAIL_EXPERIENCE_QUERY_RESULT = {
     category?: string;
     _key: string;
   }>;
+  relatedCaseStudy: {
+    _id: string;
+    title: string | null;
+    subTitle: string | null;
+  } | null;
 } | null;
 
 // Source: utils/queries/page-query.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && title == $title][0]{  _id,  title,  components[]->{    _id,    _type,    _type == "heroContent" => {      siteWideTitle,      heroText,      heroDescription,      heroCTA[]{        _key,        heroCtaLabel,        heroCtaUrl,        heroCtaType      }    },    _type == "impactStrip" => {      title,      impactList[]{        _key,        impactValue,        impactDescription      }    },    _type == "selectedExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    },    _type == "pageHeading" => {      heading,      subHeading    },    _type == "detailExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    }  }}
+// Query: *[_type == "page" && title == $title][0]{  _id,  title,  components[]->{    _id,    _type,    _type == "heroContent" => {      siteWideTitle,      heroText,      heroDescription,      heroCTA[]{        _key,        heroCtaLabel,        heroCtaUrl,        heroCtaType      }    },    _type == "impactStrip" => {      title,      impactList[]{        _key,        impactValue,        impactDescription      }    },    _type == "selectedExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    },    _type == "selectedCaseStudy" => {      ...,      caseStudies[]->{        _id,        title,        subTitle,        fieldOfStudy,        featuredImage,        minuteRead      }    },    _type == "pageHeading" => {      heading,      subHeading    },    _type == "detailExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    }  }}
 export type PAGE_QUERY_RESULT = {
   _id: string;
   title: string | null;
   components: Array<
+    | {
+        _id: string;
+        _type: "selectedCaseStudy";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        caseStudies: Array<{
+          _id: string;
+          title: string | null;
+          subTitle: string | null;
+          fieldOfStudy:
+            | "Collaboration"
+            | "Design System"
+            | "Frontend Engineering"
+            | "Work Culture"
+            | null;
+          featuredImage: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            caption?: string;
+            _type: "image";
+          } | null;
+          minuteRead: number | null;
+        }> | null;
+      }
     | {
         _id: string;
         _type: "detailExperience";
@@ -589,8 +663,8 @@ declare module "@sanity/client" {
   interface SanityQueries {
     '\n*[_type == "caseStudy"] | order(dateOfPost desc, _createdAt desc) [$from...$to]{\n  ...\n}\n': CASE_STUDIES_QUERY_RESULT;
     '\n  count(*[_type == "caseStudy"] | order(dateOfPost desc, _createdAt desc))\n': CASE_STUDIES_COUNT_QUERY_RESULT;
-    '\n*[_type == "caseStudy" && _id == $caseStudyId][0]{\n  ...\n}\n': DETAIL_CASE_STUDY_QUERY_RESULT;
-    '\n*[_type == "experience" && _id == $experienceId][0]{\n  ...\n}\n': DETAIL_EXPERIENCE_QUERY_RESULT;
-    '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
+    '\n*[_type == "caseStudy" && _id == $caseStudyId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_CASE_STUDY_QUERY_RESULT;
+    '\n*[_type == "experience" && _id == $experienceId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_EXPERIENCE_QUERY_RESULT;
+    '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "selectedCaseStudy" => {\n      ...,\n      caseStudies[]->{\n        _id,\n        title,\n        subTitle,\n        fieldOfStudy,\n        featuredImage,\n        minuteRead\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
   }
 }

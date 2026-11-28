@@ -27,6 +27,7 @@ export default function DynamicPage({
           selectedExperience: SelectedExperience as ComponentType,
           pageHeading: PageHeading as ComponentType,
           detailExperience: DetailExperience as ComponentType,
+          selectedCaseStudy: SelectedCaseStudies as ComponentType,
         };
 
         const DynamicComponent = componentMap[componentType];

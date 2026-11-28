@@ -24,6 +24,7 @@ export const caseStudySchema: SchemaTypeDefinition = {
           { title: "Frontend Engineering", value: "Frontend Engineering" },
           { title: "Design System", value: "Design System" },
           { title: "Collaboration", value: "Collaboration" },
+          { title: "Security", value: "Security" },
           { title: "Work Culture", value: "Work Culture" },
         ],
         layout: "dropdown",
@@ -137,6 +138,12 @@ export const caseStudySchema: SchemaTypeDefinition = {
           ],
         },
       ],
+    },
+    {
+      name: "relatedCaseStudy",
+      title: "Related Case Study",
+      type: "reference",
+      to: [{ type: "caseStudy" }],
     },
   ],
 };

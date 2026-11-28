@@ -13,8 +13,8 @@ export default function CoverImage({
         <img
           className="w-full h-80 md:h-auto object-cover"
           alt={featuredImage.alt}
-          data-alt={featuredImage.alt}
           src={urlFor(featuredImage?.asset).url()}
+          fetchPriority="high"
         />
       </div>
       {featuredImage.caption && (

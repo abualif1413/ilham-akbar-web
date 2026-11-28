@@ -10,6 +10,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { MDComponentPlugin } from "@/components/shared/plugins";
 import { CONTENT_SECTION_ID } from "@/utils/constants";
 import classNames from "classnames";
+import Image from "next/image";
 
 export default function ContentBody({
   mainContent,
@@ -101,11 +102,14 @@ export default function ContentBody({
               {content.mainContentItemImage &&
                 content.mainContentItemImage.asset && (
                   <figure className="my-4 flex flex-col gap-3">
-                    <img
-                      className="w-full object-cover rounded-xl shadow-sm"
-                      alt={content.mainContentItemImage.alt}
+                    <Image
+                      width={800}
+                      height={600}
+                      className="w-full h-auto object-cover rounded-xl shadow-sm"
+                      alt={content.mainContentItemImage.alt ?? ""}
                       data-alt={content.mainContentItemImage.alt}
                       src={urlFor(content.mainContentItemImage.asset).url()}
+                      loading="lazy"
                     />
                     {content.mainContentItemImage.caption && (
                       <figcaption className="font-label-md text-label-md text-on-surface-variant text-center">

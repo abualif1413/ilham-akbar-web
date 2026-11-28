@@ -8,6 +8,7 @@ import { pageSchema } from "./page-schema";
 import { pageHeadingSchema } from "./page-heading-schema";
 import { detailExperienceSchema } from "./detail-experience-schema";
 import { caseStudySchema } from "./case-study-schema";
+import { selectedCaseStudySchema } from "./selected-case-study-schema";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -16,6 +17,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     impactStripSchema,
     experienceSchema,
     selectedExperienceSchema,
+    selectedCaseStudySchema,
     detailExperienceSchema,
     pageSchema,
     pageHeadingSchema,

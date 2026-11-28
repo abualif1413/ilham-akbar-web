@@ -43,6 +43,17 @@ const PAGE_QUERY = defineQuery(`
         locationDescription
       }
     },
+    _type == "selectedCaseStudy" => {
+      ...,
+      caseStudies[]->{
+        _id,
+        title,
+        subTitle,
+        fieldOfStudy,
+        featuredImage,
+        minuteRead
+      }
+    },
     _type == "pageHeading" => {
       heading,
       subHeading

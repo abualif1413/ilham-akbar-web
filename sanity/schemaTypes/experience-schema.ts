@@ -94,5 +94,11 @@ export const experienceSchema: SchemaTypeDefinition = {
         },
       ],
     },
+    {
+      name: "relatedCaseStudy",
+      title: "Related Case Study",
+      type: "reference",
+      to: [{ type: "caseStudy" }],
+    },
   ],
 };

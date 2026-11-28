@@ -9,25 +9,22 @@ export default function CaseStudyCard({
   subTitle,
   featuredImage,
   _id,
+  priority = false,
 }: Pick<
   CASE_STUDIES_QUERY_RESULT[number],
   "fieldOfStudy" | "minuteRead" | "title" | "subTitle" | "featuredImage" | "_id"
->) {
-  const coverImage =
-    featuredImage && featuredImage.asset ? urlFor(featuredImage.asset) : null;
-
+> & { priority?: boolean }) {
   return (
     <article className="group flex flex-col justify-between bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm hover:shadow-md transition-all">
       <div className="flex flex-col">
         <div className="w-full aspect-[16/10] overflow-hidden bg-surface-container-high relative">
           {featuredImage && featuredImage.asset && (
-            <div
-              className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300"
-              data-alt="Micro-Frontend Platform Architecture Diagram"
-              style={{
-                backgroundImage: `url("${coverImage}")`,
-              }}
-            ></div>
+            <img
+              className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300 object-cover"
+              alt={featuredImage.alt}
+              src={urlFor(featuredImage.asset).url()}
+              fetchPriority={priority ? "high" : "auto"}
+            />
           )}
         </div>
         <div className="p-space-md flex flex-col gap-space-sm">
