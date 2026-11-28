@@ -1,5 +1,6 @@
 import { sanityFetch } from "@/sanity/lib/live";
 import { defineQuery } from "next-sanity";
+import { cache } from "react";
 
 const PAGE_QUERY = defineQuery(`
 *[_type == "page" && title == $title][0]{
@@ -78,7 +79,7 @@ const PAGE_QUERY = defineQuery(`
 }
 `);
 
-export const pageQuery = async (pageTitle: string) => {
+export const pageQuery = cache(async (pageTitle: string) => {
   const { data } = await sanityFetch({
     query: PAGE_QUERY,
     params: {
@@ -87,4 +88,4 @@ export const pageQuery = async (pageTitle: string) => {
   });
 
   return data;
-};
+});

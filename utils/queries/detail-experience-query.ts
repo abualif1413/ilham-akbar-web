@@ -1,5 +1,6 @@
 import { sanityFetch } from "@/sanity/lib/live";
 import { defineQuery } from "next-sanity";
+import { cache } from "react";
 
 const DETAIL_EXPERIENCE_QUERY = defineQuery(`
 *[_type == "experience" && _id == $experienceId][0]{
@@ -12,7 +13,7 @@ const DETAIL_EXPERIENCE_QUERY = defineQuery(`
 }
 `);
 
-export const detailExperienceQuery = async (experienceId: string) => {
+export const detailExperienceQuery = cache(async (experienceId: string) => {
   const { data } = await sanityFetch({
     query: DETAIL_EXPERIENCE_QUERY,
     params: {
@@ -21,4 +22,4 @@ export const detailExperienceQuery = async (experienceId: string) => {
   });
 
   return data;
-};
+});
