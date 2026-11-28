@@ -14,7 +14,7 @@ const securityHeaders = [
   },
 ];
 
-const cspReportOnly = [
+const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -33,9 +33,7 @@ const nextConfig: NextConfig = {
       { source: "/(.*)", headers: securityHeaders },
       {
         source: "/((?!studio).*)",
-        headers: [
-          { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
-        ],
+        headers: [{ key: "Content-Security-Policy", value: csp }],
       },
     ];
   },

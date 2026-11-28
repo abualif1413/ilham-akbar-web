@@ -62,7 +62,7 @@ export default function Hero({
             <img
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               alt="Editorial studio portrait of a senior software engineer in a warm, sunlit minimalist office"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuANgTFaMwwZwdDDQzEZwLm21euyP4H64KtRU39oY9VCoRvATZoi0wWOqT574YfhFwxhQVEfyPd5HvJ_jRUSTVhKVI75B4iLPVa3qq9er4esS0LiLR2VQKiXXnKKu2bJmf8AZKalZVDNKHhwAddbE0_ICoQSpgm8HQpLielWo7sGAy_tXsGf1OMOyUtePnAXMDMSj9S5z6CWWXDf-asCiF3kSge5xbMZgJrC8RmQsg"
+              src="https://cdn.sanity.io/images/lcp0ljdj/production/c0c1c63342e6959d033ea07e9bab7834470f34fd-480x252.webp?w=2000&fit=max&auto=format&dpr=2"
             />
             <span className="absolute inset-0 flex items-center justify-center bg-on-surface/10 transition-colors group-hover:bg-on-surface/20">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface/95 text-on-surface shadow-md transition-colors group-hover:bg-primary-container group-hover:text-on-primary">
