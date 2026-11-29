@@ -3,7 +3,6 @@ import {
   SanityImageCrop,
   SanityImageHotspot,
 } from "@/sanity/lib/sanity.types";
-import Link from "next/link";
 import CaseStudyCard from "../case-study/case-study-card";
 
 interface SelectedCaseStudiesProps {

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Navbar from "@/components/layouts/navbar";
 import Footer from "@/components/layouts/footer";
 

@@ -3,7 +3,6 @@ import ContentBody from "./content-body";
 import ContentOverview from "./content-overview";
 import PageHeading from "./page-heading";
 import CoverImage from "./cover-image";
-import Link from "next/link";
 import RelatedCaseStudy from "./related-case-study";
 
 export default function CaseStudyDetail({

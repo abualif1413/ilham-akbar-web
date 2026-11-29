@@ -34,8 +34,6 @@ async function CaseStudyContent({
     Number(currentPage),
   );
 
-  const numOfPages = Math.ceil(countCaseStudies / MAX_CASE_STUDY_ITEMS);
-
   if (!caseStudies) {
     return redirect("/404");
   }

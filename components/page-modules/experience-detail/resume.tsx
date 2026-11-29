@@ -1,10 +1,21 @@
+import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
+import ShippedWork from "./shipped-work";
+
 interface ResumeProps {
   brief?: string;
   bulletPoints?: Array<string>;
   skills?: Array<string>;
 }
 
-export default function Resume({ brief, bulletPoints, skills }: ResumeProps) {
+export default function Resume({
+  brief,
+  bulletPoints,
+  skills,
+  shippedWork,
+}: Pick<
+  NonNullable<DETAIL_EXPERIENCE_QUERY_RESULT>,
+  "brief" | "bulletPoints" | "skills" | "shippedWork"
+>) {
   return (
     <section className="flex flex-col gap-space-xl max-w-[820px]">
       {brief && (
@@ -30,6 +41,8 @@ export default function Resume({ brief, bulletPoints, skills }: ResumeProps) {
           </ul>
         </div>
       )}
+
+      <ShippedWork shippedWork={shippedWork} />
 
       {skills && skills.length > 0 && (
         <div className="flex flex-col gap-space-md">
