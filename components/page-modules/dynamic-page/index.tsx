@@ -1,10 +1,7 @@
-import Footer from "@/components/layouts/footer";
-import Navbar from "@/components/layouts/navbar";
 import Hero from "./hero";
 import ImpactStrip from "./impact-strip";
 import SelectedExperience from "./selected-experience";
 import SelectedCaseStudies from "./selected-case-studies";
-import AIAssistant from "./ai-assistant";
 import { PAGE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import { ComponentType } from "react";
 import PageHeading from "./page-heading";

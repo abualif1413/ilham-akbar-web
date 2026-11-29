@@ -15,10 +15,6 @@ import Image from "next/image";
 export default function ContentBody({
   mainContent,
 }: Pick<NonNullable<DETAIL_CASE_STUDY_QUERY_RESULT>, "mainContent">) {
-  if (!mainContent) {
-    return null;
-  }
-
   const [visitedSection, setVisitedSection] = useState("");
   const readingProgressRef = useRef<HTMLDivElement | null>(null);
   const contentSectionsRef = useRef(new Map<string, HTMLElement>());
@@ -54,6 +50,10 @@ export default function ContentBody({
       window.removeEventListener("scroll", onWindowScroll);
     };
   }, []);
+
+  if (!mainContent) {
+    return null;
+  }
 
   return (
     <div className="w-full max-w-[1120px] mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-12 pb-20">

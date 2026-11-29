@@ -14,12 +14,12 @@ interface ImpactMetriProps {
 }
 
 export default function ImpactMetric({ impactBoards }: ImpactMetriProps) {
+  const carouselContainerRef = useRef<HTMLDivElement | null>(null);
+  const [scrollPosition, setScrollPosition] = useState(0);
+
   if (!impactBoards) {
     return null;
   }
-
-  const carouselContainerRef = useRef<HTMLDivElement | null>(null);
-  const [scrollPosition, setScrollPosition] = useState(0);
 
   return (
     <section

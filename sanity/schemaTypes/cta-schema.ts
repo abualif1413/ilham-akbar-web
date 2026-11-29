@@ -13,12 +13,12 @@ export const ctaSchema: SchemaTypeDefinition = {
     {
       name: "heroCtaUrl",
       title: "Hero CTA URL",
-      type: 'url',
-        validation: (Rule) =>
-          Rule.uri({
-            scheme: ['http', 'https'],
-            allowRelative: true,
-          }),
+      type: "url",
+      validation: (Rule) =>
+        Rule.uri({
+          scheme: ["http", "https"],
+          allowRelative: true,
+        }),
     },
     {
       name: "heroCtaType",
@@ -26,13 +26,13 @@ export const ctaSchema: SchemaTypeDefinition = {
       type: "string",
       options: {
         list: [
-          { title: 'Primary', value: 'primary' },
-          { title: 'Secondary', value: 'secondary' },
+          { title: "Primary", value: "primary" },
+          { title: "Secondary", value: "secondary" },
         ],
-        layout: 'radio',
-        direction: 'horizontal',
+        layout: "radio",
+        direction: "horizontal",
       },
-      initialValue: 'primary',
+      initialValue: "primary",
     },
   ],
 };

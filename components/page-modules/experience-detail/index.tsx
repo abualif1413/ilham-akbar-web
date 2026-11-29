@@ -1,5 +1,4 @@
 import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
-import { format } from "date-fns";
 import RoleHeader from "./role-header";
 import ImpactMetric from "./impact-metric";
 import Resume from "./resume";
@@ -18,6 +17,7 @@ export default function ExperienceDetail({
   via,
   impactBoards,
   relatedCaseStudy,
+  shippedWork,
 }: NonNullable<DETAIL_EXPERIENCE_QUERY_RESULT>) {
   return (
     <div className="flex flex-col w-full">
@@ -41,7 +41,12 @@ export default function ExperienceDetail({
           locationDescription={locationDescription}
         />
         <ImpactMetric impactBoards={impactBoards} />
-        <Resume brief={brief} bulletPoints={bulletPoints} skills={skills} />
+        <Resume
+          brief={brief}
+          bulletPoints={bulletPoints}
+          skills={skills}
+          shippedWork={shippedWork}
+        />
         <RelatedCaseStudy
           caption="Deep Dive Case Study"
           relatedCaseStudy={relatedCaseStudy}

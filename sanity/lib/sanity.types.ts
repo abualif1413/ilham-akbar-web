@@ -21,6 +21,45 @@ type ArrayOf<T> = Array<
 >;
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ImageBucket = {
+  _id: string;
+  _type: "imageBucket";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  images?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+    _key: string;
+  }>;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
 export type PageHeading = {
   _id: string;
   _type: "pageHeading";
@@ -169,14 +208,14 @@ export type Experience = {
     category?: string;
     _key: string;
   }>;
+  shippedWork?: Array<{
+    url?: string;
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    _key: string;
+  }>;
   relatedCaseStudy?: CaseStudyReference;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type CaseStudy = {
@@ -188,7 +227,11 @@ export type CaseStudy = {
   title?: string;
   subTitle?: string;
   fieldOfStudy?:
-    "Frontend Engineering" | "Design System" | "Collaboration" | "Work Culture";
+    | "Frontend Engineering"
+    | "Design System"
+    | "Collaboration"
+    | "Security"
+    | "Work Culture";
   minuteRead?: number;
   dateOfPost?: string;
   skills?: Array<string>;
@@ -221,22 +264,6 @@ export type CaseStudy = {
     _key: string;
   }>;
   relatedCaseStudy?: CaseStudyReference;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
 };
 
 export type ImpactStrip = {
@@ -386,6 +413,10 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | ImageBucket
+  | SanityImageCrop
+  | SanityImageHotspot
   | PageHeading
   | HeroContentReference
   | ImpactStripReference
@@ -400,10 +431,7 @@ export type AllSanitySchemaTypes =
   | SelectedCaseStudy
   | SelectedExperience
   | Experience
-  | SanityImageAssetReference
   | CaseStudy
-  | SanityImageCrop
-  | SanityImageHotspot
   | ImpactStrip
   | Cta
   | HeroContent
@@ -429,7 +457,11 @@ export type CASE_STUDIES_QUERY_RESULT = Array<{
   title?: string;
   subTitle?: string;
   fieldOfStudy?:
-    "Collaboration" | "Design System" | "Frontend Engineering" | "Work Culture";
+    | "Collaboration"
+    | "Design System"
+    | "Frontend Engineering"
+    | "Security"
+    | "Work Culture";
   minuteRead?: number;
   dateOfPost?: string;
   skills?: Array<string>;
@@ -481,7 +513,11 @@ export type DETAIL_CASE_STUDY_QUERY_RESULT = {
   title?: string;
   subTitle?: string;
   fieldOfStudy?:
-    "Collaboration" | "Design System" | "Frontend Engineering" | "Work Culture";
+    | "Collaboration"
+    | "Design System"
+    | "Frontend Engineering"
+    | "Security"
+    | "Work Culture";
   minuteRead?: number;
   dateOfPost?: string;
   skills?: Array<string>;
@@ -546,6 +582,13 @@ export type DETAIL_EXPERIENCE_QUERY_RESULT = {
     category?: string;
     _key: string;
   }>;
+  shippedWork?: Array<{
+    url?: string;
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    _key: string;
+  }>;
   relatedCaseStudy: {
     _id: string;
     title: string | null;
@@ -575,6 +618,7 @@ export type PAGE_QUERY_RESULT = {
             | "Collaboration"
             | "Design System"
             | "Frontend Engineering"
+            | "Security"
             | "Work Culture"
             | null;
           featuredImage: {

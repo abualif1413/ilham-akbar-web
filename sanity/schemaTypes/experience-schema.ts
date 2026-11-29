@@ -95,6 +95,45 @@ export const experienceSchema: SchemaTypeDefinition = {
       ],
     },
     {
+      name: "shippedWork",
+      title: "Shipped Work",
+      type: "array",
+      of: [
+        {
+          name: "shippedWorkItem",
+          title: "Shipped Work Items",
+          type: "document",
+          fields: [
+            {
+              name: "url",
+              title: "URL",
+              type: "url",
+              validation: (Rule) =>
+                Rule.uri({
+                  scheme: ["http", "https"],
+                  allowRelative: true,
+                }),
+            },
+            {
+              name: "title",
+              title: "Title",
+              type: "string",
+            },
+            {
+              name: "description",
+              title: "Description",
+              type: "string",
+            },
+            {
+              name: "ogImage",
+              title: "OG Image",
+              type: "url",
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "relatedCaseStudy",
       title: "Related Case Study",
       type: "reference",

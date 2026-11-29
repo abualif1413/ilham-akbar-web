@@ -1,4 +1,4 @@
-import { defineArrayMember, SchemaTypeDefinition } from "sanity";
+import { SchemaTypeDefinition } from "sanity";
 
 export const caseStudySchema: SchemaTypeDefinition = {
   name: "caseStudy",
