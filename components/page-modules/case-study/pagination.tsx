@@ -28,13 +28,13 @@ export default function Pagination({ totalData }: PaginationProps) {
   };
 
   const enableClassName =
-    "px-space-md py-space-xs rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors inline-flex items-center gap-1";
+    "px-space-md py-space-xs rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors inline-flex items-center gap-1 cursor-pointer";
   const disableClassName =
     "px-space-md py-space-xs rounded-lg border border-outline-variant/50 font-label-md text-label-md opacity-80 cursor-not-allowed text-on-surface-variant inline-flex items-center gap-1";
   const activeClassName =
     "w-8 h-8 rounded-lg bg-on-surface text-surface font-label-md text-label-md font-semibold flex items-center justify-center";
   const inactiveClassName =
-    "w-8 h-8 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors flex items-center justify-center";
+    "w-8 h-8 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors flex items-center justify-center cursor-pointer";
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg border-t border-outline-variant/40 mt-space-md">

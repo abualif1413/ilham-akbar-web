@@ -22,10 +22,14 @@ export const MDComponentPlugin: Components = {
   ),
 
   h3: ({ node, ...props }) => (
-    <h2
+    <h3
       className="font-headline-sm text-headline-sm text-on-surface"
       {...props}
     />
+  ),
+
+  h4: ({ node, ...props }) => (
+    <h4 className="font-bold text-on-surface" {...props} />
   ),
 
   ul: ({ node, ...props }) => (
@@ -105,7 +109,7 @@ export const MDComponentPlugin: Components = {
             getTokenProps,
           }) => (
             <pre
-              className={`${highlightClass} m-0 overflow-x-auto p-3 text-sm`}
+              className={`${highlightClass} m-0 overflow-x-auto p-3 mb-space-lg text-sm`}
               style={style}
             >
               {tokens.map((line, i) => (
