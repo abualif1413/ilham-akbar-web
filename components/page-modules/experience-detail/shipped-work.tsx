@@ -17,13 +17,19 @@ function ShippedCard({
     <div className="group bg-surface-container-low border border-outline-variant hover:border-primary-container rounded-xl overflow-hidden transition-colors flex flex-col md:flex-row">
       <div className="w-full md:w-80 shrink-0 bg-surface-container border-b md:border-b-0 md:border-r border-outline-variant p-space-md flex flex-col justify-between aspect-[1200/630]">
         <div className="bg-surface border border-outline-variant rounded-lg p-3 flex flex-col gap-2 my-auto shadow-sm aspect-1200/630 relative">
-          {ogImage && (
+          {ogImage ? (
             <img
               src={ogImage}
               loading="lazy"
               className="absolute w-full h-full object-cover top-0 left-0"
               alt={title}
             />
+          ) : (
+            <div className="absolute w-full h-full grid place-items-center top-0 left-0">
+              <span className="font-mono text-label-sm text-on-surface-variant font-medium tracking-wide uppercase select-none">
+                No Image Preview
+              </span>
+            </div>
           )}
         </div>
       </div>

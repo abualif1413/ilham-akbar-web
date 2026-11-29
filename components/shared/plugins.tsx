@@ -1,6 +1,19 @@
 import { Components } from "react-markdown";
+import { Highlight, themes } from "prism-react-renderer";
+import { isValidElement, ReactElement, ReactNode } from "react";
+
+interface CodeProps {
+  className?: string;
+  children?: ReactNode;
+}
 
 export const MDComponentPlugin: Components = {
+  a: ({ node, ...props }) => (
+    <a
+      className="font-label-md hover:text-primary transition-colors py-1"
+      {...props}
+    />
+  ),
   p: ({ node, ...props }) => (
     <p
       className="font-body-md text-body-md text-on-surface-variant mb-space-md"
@@ -66,4 +79,47 @@ export const MDComponentPlugin: Components = {
       {...props}
     />
   ),
+
+  pre: ({ node, children }) => {
+    if (isValidElement<CodeProps>(children)) {
+      const codeElement = children as ReactElement<CodeProps>;
+      const className = codeElement.props.className ?? "";
+      const match = /language-([\w-]+)/.exec(className);
+      const language = match ? match[1] : "text";
+      const rawCode = String(codeElement.props.children ?? "").replace(
+        /\n$/,
+        "",
+      );
+
+      return (
+        <Highlight
+          code={rawCode}
+          language={language}
+          theme={themes.jettwaveDark}
+        >
+          {({
+            className: highlightClass,
+            style,
+            tokens,
+            getLineProps,
+            getTokenProps,
+          }) => (
+            <pre
+              className={`${highlightClass} m-0 overflow-x-auto p-3 text-sm`}
+              style={style}
+            >
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line })}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
+      );
+    }
+    return <pre>{children}</pre>;
+  },
 };
