@@ -24,9 +24,7 @@ export const heroContentSchema: SchemaTypeDefinition = {
       name: "heroCTA",
       title: "CTA",
       type: "array",
-      of: [
-        {type: "cta"}
-      ],
+      of: [{ type: "cta" }],
     },
   ],
 };

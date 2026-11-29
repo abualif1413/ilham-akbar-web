@@ -29,9 +29,9 @@ export const impactStripSchema: SchemaTypeDefinition = {
               type: "string",
               name: "impactDescription",
               title: "Impact Description",
-            }
+            },
           ],
-        }
+        },
       ],
     },
   ],

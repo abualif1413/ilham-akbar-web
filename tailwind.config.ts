@@ -88,19 +88,58 @@ const config: Config = {
         "title-md": ["var(--font-inter)"],
       },
       fontSize: {
-        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
-        "headline-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em", fontWeight: "500" }],
-        "headline-sm": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "500" }],
-        "body-lg": ["18px", { lineHeight: "30px", letterSpacing: "0em", fontWeight: "400" }],
-        "label-lg": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "500" }],
-        "body-md": ["16px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "400" }],
-        "display-lg-mobile": ["36px", { lineHeight: "42px", letterSpacing: "-0.025em", fontWeight: "600" }],
-        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }],
-        "title-lg": ["18px", { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "600" }],
-        "headline-lg-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "display-lg": ["56px", { lineHeight: "62px", letterSpacing: "-0.03em", fontWeight: "600" }],
-        "headline-lg": ["40px", { lineHeight: "46px", letterSpacing: "-0.025em", fontWeight: "600" }],
-        "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }],
+        "label-sm": [
+          "12px",
+          { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" },
+        ],
+        "headline-md": [
+          "28px",
+          { lineHeight: "36px", letterSpacing: "-0.015em", fontWeight: "500" },
+        ],
+        "headline-sm": [
+          "22px",
+          { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "500" },
+        ],
+        "body-lg": [
+          "18px",
+          { lineHeight: "30px", letterSpacing: "0em", fontWeight: "400" },
+        ],
+        "label-lg": [
+          "15px",
+          { lineHeight: "22px", letterSpacing: "0em", fontWeight: "500" },
+        ],
+        "body-md": [
+          "16px",
+          { lineHeight: "28px", letterSpacing: "0em", fontWeight: "400" },
+        ],
+        "display-lg-mobile": [
+          "36px",
+          { lineHeight: "42px", letterSpacing: "-0.025em", fontWeight: "600" },
+        ],
+        "label-md": [
+          "14px",
+          { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" },
+        ],
+        "title-lg": [
+          "18px",
+          { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "600" },
+        ],
+        "headline-lg-mobile": [
+          "28px",
+          { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "display-lg": [
+          "56px",
+          { lineHeight: "62px", letterSpacing: "-0.03em", fontWeight: "600" },
+        ],
+        "headline-lg": [
+          "40px",
+          { lineHeight: "46px", letterSpacing: "-0.025em", fontWeight: "600" },
+        ],
+        "title-md": [
+          "16px",
+          { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" },
+        ],
       },
     },
   },

@@ -19,10 +19,10 @@ export const selectedExperienceSchema: SchemaTypeDefinition = {
           type: "reference",
           to: [
             {
-              type: "experience"
-            }
-          ]
-        }
+              type: "experience",
+            },
+          ],
+        },
       ],
     },
   ],
