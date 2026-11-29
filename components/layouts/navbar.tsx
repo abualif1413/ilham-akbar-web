@@ -28,7 +28,7 @@ export default function Navbar() {
               className="font-label-lg text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
               href="/experience"
             >
-              Resume
+              Professional Experiences
             </Link>
           </nav>
         </div>

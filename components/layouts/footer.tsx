@@ -18,10 +18,14 @@ export default function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter">
-          {["GitHub", "LinkedIn", "Email"].map((label) => (
+          {[
+            { label: "GitHub", href: "https://github.com/abualif1413" },
+            { label: "LinkedIn", href: "https://www.linkedin.com/feed/" },
+            { label: "Email", href: "mailto:ilhamakbar_90@hotmail.com" },
+          ].map(({ label, href }) => (
             <Link
               className="font-label-lg text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
-              href="#"
+              href={href}
               key={label}
               target="_blank"
               rel="nofollow noreferrer"
