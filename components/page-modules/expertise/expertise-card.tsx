@@ -119,7 +119,7 @@ export default function ExpertiseCard({
             >
               <div className="flex items-center justify-between">
                 <span className="font-label-sm text-label-sm text-primary-container uppercase font-semibold">
-                  Featured Production Study
+                  Featured Case Study
                 </span>
               </div>
               <h4 className="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary-container transition-colors">
