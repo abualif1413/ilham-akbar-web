@@ -34,13 +34,13 @@ export default function Hero({
           <p className="max-w-[58ch] font-body-lg text-body-lg text-on-surface-variant">
             {heroDescription}
           </p>
-          <div className="flex flex-wrap items-center gap-space-lg pt-space-sm">
+          <div className="flex flex-wrap items-center gap-space-sm md:gap-space-md pt-space-sm">
             {heroCTA?.map((cta) => (
               <Link
                 className={classNames({
-                  "rounded-lg bg-on-surface px-space-lg py-3 font-label-md text-label-md text-surface transition-colors hover:bg-primary-container":
+                  "w-full md:w-auto text-center rounded-lg bg-on-surface px-space-lg py-3 font-label-md text-label-md text-surface transition-colors hover:bg-primary-container":
                     cta.heroCtaType === "primary",
-                  "inline-flex items-center gap-space-xs font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container":
+                  "w-full md:w-auto text-center px-space-lg py-3 rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:border-on-surface hover:text-primary-container hover:bg-surface-container-low transition-colors gap-space-xs":
                     cta.heroCtaType === "secondary",
                 })}
                 href={cta.heroCtaUrl ?? ""}

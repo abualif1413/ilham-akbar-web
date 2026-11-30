@@ -30,6 +30,12 @@ export default function Navbar() {
             >
               Professional Experiences
             </Link>
+            <Link
+              className="font-label-lg text-label-lg text-on-surface-variant transition-colors hover:text-on-surface"
+              href="/expertise"
+            >
+              Field of Expertise
+            </Link>
           </nav>
         </div>
       </div>

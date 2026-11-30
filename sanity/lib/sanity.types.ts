@@ -21,6 +21,38 @@ type ArrayOf<T> = Array<
 >;
 
 // Source: schema.json
+export type ExperienceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "experience";
+};
+
+export type CaseStudyReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "caseStudy";
+};
+
+export type Expertise = {
+  _id: string;
+  _type: "expertise";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  baseField?: string;
+  expertiseDetail?: string;
+  expertiseDescription?: string;
+  skills?: Array<string>;
+  experiences?: Array<
+    {
+      _key: string;
+    } & ExperienceReference
+  >;
+  relatedCaseStudy?: CaseStudyReference;
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -129,13 +161,6 @@ export type Page = {
   >;
 };
 
-export type ExperienceReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "experience";
-};
-
 export type DetailExperience = {
   _id: string;
   _type: "detailExperience";
@@ -148,13 +173,6 @@ export type DetailExperience = {
       _key: string;
     } & ExperienceReference
   >;
-};
-
-export type CaseStudyReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "caseStudy";
 };
 
 export type SelectedCaseStudy = {
@@ -413,6 +431,9 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
+  | ExperienceReference
+  | CaseStudyReference
+  | Expertise
   | SanityImageAssetReference
   | ImageBucket
   | SanityImageCrop
@@ -425,9 +446,7 @@ export type AllSanitySchemaTypes =
   | DetailExperienceReference
   | PageHeadingReference
   | Page
-  | ExperienceReference
   | DetailExperience
-  | CaseStudyReference
   | SelectedCaseStudy
   | SelectedExperience
   | Experience
@@ -596,6 +615,34 @@ export type DETAIL_EXPERIENCE_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: utils/queries/expertise-query.ts
+// Variable: EXPERTISE_QUERY
+// Query: *[_type == "expertise"] | order(_createdAt asc){  ...,  experiences[]->{    _id,    title,    from,    until,    role,    company,  },  relatedCaseStudy->{    _id,    title,    subTitle,  }}
+export type EXPERTISE_QUERY_RESULT = Array<{
+  _id: string;
+  _type: "expertise";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  baseField?: string;
+  expertiseDetail?: string;
+  expertiseDescription?: string;
+  skills?: Array<string>;
+  experiences: Array<{
+    _id: string;
+    title: string | null;
+    from: string | null;
+    until: string | null;
+    role: string | null;
+    company: string | null;
+  }> | null;
+  relatedCaseStudy: {
+    _id: string;
+    title: string | null;
+    subTitle: string | null;
+  } | null;
+}>;
+
 // Source: utils/queries/page-query.ts
 // Variable: PAGE_QUERY
 // Query: *[_type == "page" && title == $title][0]{  _id,  title,  components[]->{    _id,    _type,    _type == "heroContent" => {      siteWideTitle,      heroText,      heroDescription,      heroCTA[]{        _key,        heroCtaLabel,        heroCtaUrl,        heroCtaType      }    },    _type == "impactStrip" => {      title,      impactList[]{        _key,        impactValue,        impactDescription      }    },    _type == "selectedExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    },    _type == "selectedCaseStudy" => {      ...,      caseStudies[]->{        _id,        title,        subTitle,        fieldOfStudy,        featuredImage,        minuteRead      }    },    _type == "pageHeading" => {      heading,      subHeading    },    _type == "detailExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    }  }}
@@ -709,6 +756,7 @@ declare module "@sanity/client" {
     '\n  count(*[_type == "caseStudy"] | order(dateOfPost desc, _createdAt desc))\n': CASE_STUDIES_COUNT_QUERY_RESULT;
     '\n*[_type == "caseStudy" && _id == $caseStudyId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_CASE_STUDY_QUERY_RESULT;
     '\n*[_type == "experience" && _id == $experienceId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_EXPERIENCE_QUERY_RESULT;
+    '\n*[_type == "expertise"] | order(_createdAt asc){\n  ...,\n  experiences[]->{\n    _id,\n    title,\n    from,\n    until,\n    role,\n    company,\n  },\n  relatedCaseStudy->{\n    _id,\n    title,\n    subTitle,\n  }\n}\n': EXPERTISE_QUERY_RESULT;
     '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "selectedCaseStudy" => {\n      ...,\n      caseStudies[]->{\n        _id,\n        title,\n        subTitle,\n        fieldOfStudy,\n        featuredImage,\n        minuteRead\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
   }
 }
