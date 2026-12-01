@@ -25,7 +25,7 @@ export default function SelectedExperience({
       className="mx-auto w-full max-w-[1120px] px-margin pt-[112px]"
       id="selected-experience"
     >
-      <div className="mb-space-lg flex items-baseline justify-between gap-space-md">
+      <div className="mb-space-lg flex flex-col md:flex-row items-baseline justify-between gap-space-md">
         <h2 className="font-headline-lg text-headline-lg text-on-surface">
           {title}
         </h2>
