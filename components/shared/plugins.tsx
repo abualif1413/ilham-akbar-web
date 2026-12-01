@@ -10,7 +10,7 @@ interface CodeProps {
 export const MDComponentPlugin: Components = {
   a: ({ node, ...props }) => (
     <a
-      className="font-label-md hover:text-primary transition-colors py-1"
+      className="font-label-md hover:text-primary transition-colors py-1 underline"
       {...props}
     />
   ),

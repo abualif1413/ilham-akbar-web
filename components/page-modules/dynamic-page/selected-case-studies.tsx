@@ -4,6 +4,7 @@ import {
   SanityImageHotspot,
 } from "@/sanity/lib/sanity.types";
 import CaseStudyCard from "../case-study/case-study-card";
+import Link from "next/link";
 
 interface SelectedCaseStudiesProps {
   title?: string;
@@ -41,6 +42,12 @@ export default function SelectedCaseStudies({
           <h2 className="font-headline-lg text-headline-lg text-on-surface">
             {title}
           </h2>
+          <Link
+            className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container"
+            href="/case-study"
+          >
+            View full case studies →
+          </Link>
         </div>
       )}
       {caseStudies && caseStudies.length > 0 && (

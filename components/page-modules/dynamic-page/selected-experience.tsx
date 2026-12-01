@@ -36,7 +36,7 @@ export default function SelectedExperience({
           View full history →
         </Link>
       </div>
-      <div className="flex flex-col border-t border-outline-variant">
+      <div className="flex flex-col border-outline-variant">
         {experiences?.map((experience) => (
           <article
             className="flex flex-col gap-space-sm border-b border-outline-variant py-space-lg"

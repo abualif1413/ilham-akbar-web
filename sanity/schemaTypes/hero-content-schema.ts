@@ -26,5 +26,22 @@ export const heroContentSchema: SchemaTypeDefinition = {
       type: "array",
       of: [{ type: "cta" }],
     },
+    {
+      name: "videoHook",
+      title: "Video Hook",
+      type: "document",
+      fields: [
+        {
+          name: "videoUrl",
+          title: "Video URL",
+          type: "string",
+        },
+        {
+          name: "videoCaption",
+          title: "Video Caption",
+          type: "string",
+        },
+      ],
+    },
   ],
 };

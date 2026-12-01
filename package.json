@@ -10,6 +10,7 @@
     "typegen": "npx sanity schema extract && npx sanity typegen generate"
   },
   "dependencies": {
+    "@mux/mux-video-react": "^0.31.6",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^5.31.2",
     "classnames": "^2.5.1",

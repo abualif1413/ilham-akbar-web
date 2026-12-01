@@ -18,6 +18,10 @@ const PAGE_QUERY = defineQuery(`
         heroCtaLabel,
         heroCtaUrl,
         heroCtaType
+      },
+      videoHook{
+        videoUrl,
+        videoCaption
       }
     },
     _type == "impactStrip" => {
