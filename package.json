@@ -19,6 +19,7 @@
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
     "next-sanity": "^13.5.1",
+    "nextjs-toploader": "^3.9.17",
     "prism-react-renderer": "^2.4.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
