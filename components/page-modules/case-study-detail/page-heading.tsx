@@ -1,5 +1,6 @@
 import { DETAIL_CASE_STUDY_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import { format } from "date-fns";
+import { LucideChevronLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function PageHeading({
@@ -21,7 +22,9 @@ export default function PageHeading({
           data-path="work-index"
           href="/case-study"
         >
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true">
+            <LucideChevronLeft />
+          </span>
           <span>Back to case studies</span>
         </Link>
       </div>

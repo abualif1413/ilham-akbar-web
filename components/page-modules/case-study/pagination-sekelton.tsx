@@ -1,3 +1,5 @@
+import { LucideArrowLeft, LucideArrowRight } from "lucide-react";
+
 export default function PaginationSkeleton() {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg border-t border-outline-variant/40 mt-space-md">
@@ -11,8 +13,8 @@ export default function PaginationSkeleton() {
           disabled={true}
           type="button"
         >
-          <span className="material-symbols-outlined text-[16px]">
-            arrow_back
+          <span className="text-[16px]">
+            <LucideArrowLeft />
           </span>
           <span>Previous</span>
         </button>
@@ -29,8 +31,8 @@ export default function PaginationSkeleton() {
           type="button"
         >
           <span>Next</span>
-          <span className="material-symbols-outlined text-[16px]">
-            arrow_forward
+          <span className="text-[16px]">
+            <LucideArrowRight />
           </span>
         </button>
       </nav>

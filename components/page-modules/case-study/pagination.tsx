@@ -2,6 +2,7 @@
 
 import { MAX_CASE_STUDY_ITEMS } from "@/utils/constants";
 import classNames from "classnames";
+import { LucideArrowLeft, LucideArrowRight } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface PaginationProps {
@@ -54,8 +55,8 @@ export default function Pagination({ totalData }: PaginationProps) {
           disabled={currentPage === 1}
           onClick={() => void movePage("prev")}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            arrow_back
+          <span className="text-[16px]">
+            <LucideArrowLeft />
           </span>
           <span>Previous</span>
         </button>
@@ -94,8 +95,8 @@ export default function Pagination({ totalData }: PaginationProps) {
           onClick={() => void movePage("next")}
         >
           <span>Next</span>
-          <span className="material-symbols-outlined text-[16px]">
-            arrow_forward
+          <span className="text-[16px]">
+            <LucideArrowRight />
           </span>
         </button>
       </nav>

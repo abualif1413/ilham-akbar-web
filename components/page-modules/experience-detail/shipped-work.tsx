@@ -1,4 +1,5 @@
 import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
+import { LucideSquareArrowUpRightExit } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -57,7 +58,10 @@ function ShippedCard({
               <span className="font-label-sm text-label-sm text-on-surface-variant font-mono">
                 {url}
               </span>
-              <span>Visit Website</span> <span aria-hidden="true">↗</span>
+              <span>Visit Website</span>{" "}
+              <span aria-hidden="true">
+                <LucideSquareArrowUpRightExit />
+              </span>
             </div>
           </Link>
         )}

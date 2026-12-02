@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import { format } from "date-fns";
+import { LucideChevronRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -43,13 +44,12 @@ export default function DetailExperience({
               key={experience._id}
             >
               <div className="w-full md:w-1/4 flex flex-col gap-space-xs shrink-0">
-                {" "}
                 {experience.from && experience.until && (
                   <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    {format(experience.from, "MMM yyyy")} –{" "}
+                    {format(experience.from, "MMM yyyy")} –
                     {format(experience.until, "MMM yyyy")}
                   </span>
-                )}{" "}
+                )}
                 <div className="flex flex-col gap-space-xs">
                   <span className="font-title-md text-title-md text-on-surface font-semibold">
                     {experience.company}
@@ -58,7 +58,7 @@ export default function DetailExperience({
                     <span className="inline-flex items-center gap-space-xs text-label-sm font-label-sm text-on-surface-variant">
                       <span className="px-space-xs py-0.5 rounded bg-surface-container-low border border-outline-variant font-label-sm text-[11px] text-on-surface-variant font-medium">
                         via
-                      </span>{" "}
+                      </span>
                       {experience.via}
                     </span>
                   )}
@@ -96,12 +96,11 @@ export default function DetailExperience({
                   )}
                 {experience.skills && experience.skills.length > 0 && (
                   <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
-                    {" "}
                     {experience.skills.slice(0, 4).map((skill) => (
                       <React.Fragment key={skill}>
                         <span className="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
                           {skill}
-                        </span>{" "}
+                        </span>
                       </React.Fragment>
                     ))}
                   </div>
@@ -112,9 +111,10 @@ export default function DetailExperience({
                     data-path="work-detail"
                     href={`/experience/${experience._id}`}
                   >
-                    {" "}
-                    <span>View role details</span>{" "}
-                    <span aria-hidden="true">→</span>{" "}
+                    <span>View role details</span>
+                    <span aria-hidden="true">
+                      <LucideChevronRight />
+                    </span>
                   </Link>
                 </div>
               </div>

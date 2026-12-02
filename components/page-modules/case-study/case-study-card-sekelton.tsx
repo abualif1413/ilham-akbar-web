@@ -1,10 +1,12 @@
+import { LucideImage } from "lucide-react";
+
 export default function CaseStudyCardSkeleton() {
   return (
     <article className="flex flex-col justify-between bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm animate-pulse">
       <div className="flex flex-col">
         <div className="w-full aspect-[16/10] overflow-hidden bg-surface-container-high relative flex items-center justify-center">
-          <span className="material-symbols-outlined text-[32px] text-outline-variant/60">
-            image
+          <span className="text-[32px] text-outline-variant/60">
+            <LucideImage />
           </span>
         </div>
         <div className="p-space-md flex flex-col gap-space-sm">

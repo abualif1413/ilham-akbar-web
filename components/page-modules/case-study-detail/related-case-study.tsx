@@ -1,4 +1,5 @@
 import { DETAIL_CASE_STUDY_QUERY_RESULT } from "@/sanity/lib/sanity.types";
+import { LucideArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function RelatedCaseStudy({
@@ -30,8 +31,8 @@ export default function RelatedCaseStudy({
               {relatedCaseStudy.subTitle}
             </p>
           </div>
-          <span className="material-symbols-outlined text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all text-[24px]">
-            arrow_forward
+          <span className="text-on-surface-variant group-hover:text-primary group-hover:translate-x-1 transition-all text-[24px]">
+            <LucideArrowRight />
           </span>
         </div>
       </Link>

@@ -1,5 +1,6 @@
 import { urlFor } from "@/sanity/lib/image";
 import { CASE_STUDIES_QUERY_RESULT } from "@/sanity/lib/sanity.types";
+import { LucideClock } from "lucide-react";
 import Link from "next/link";
 
 export default function CaseStudyCard({
@@ -34,9 +35,9 @@ export default function CaseStudyCard({
                 {fieldOfStudy}
               </span>
               <span className="flex items-center gap-1 text-on-surface-variant">
-                <span className="material-symbols-outlined text-[14px]">
-                  schedule
-                </span>{" "}
+                <span className="text-[14px]">
+                  <LucideClock />
+                </span>
                 {minuteRead} min
               </span>
             </div>

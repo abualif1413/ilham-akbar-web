@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { LucideChevronRight } from "lucide-react";
 import Link from "next/link";
 
 interface SelectedExperienceProps {
@@ -33,7 +34,7 @@ export default function SelectedExperience({
           className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container"
           href="/experience"
         >
-          View full history →
+          View full history <LucideChevronRight />
         </Link>
       </div>
       <div className="flex flex-col border-outline-variant">
@@ -61,10 +62,10 @@ export default function SelectedExperience({
             <p className="max-w-[78ch] font-body-md text-body-md text-on-surface-variant">
               <span className="line-clamp-3">{experience.brief}</span>
               <Link
-                className="ml-1 font-medium text-primary-container hover:underline"
+                className="font-medium text-primary-container hover:underline flex items-center gap-2"
                 href={`/experience/${experience._id}`}
               >
-                Read more →
+                Read more <LucideChevronRight />
               </Link>
             </p>
             <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">

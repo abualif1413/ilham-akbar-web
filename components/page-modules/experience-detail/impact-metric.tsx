@@ -1,6 +1,7 @@
 "use client";
 
 import classNames from "classnames";
+import { LucideChevronLeft, LucideChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 
 interface ImpactMetriProps {
@@ -61,7 +62,7 @@ export default function ImpactMetric({ impactBoards }: ImpactMetriProps) {
               className="font-body-md text-body-md select-none"
               aria-hidden="true"
             >
-              ←
+              <LucideChevronLeft />
             </span>
           </button>
           <button
@@ -95,7 +96,7 @@ export default function ImpactMetric({ impactBoards }: ImpactMetriProps) {
               className="font-body-md text-body-md select-none"
               aria-hidden="true"
             >
-              →
+              <LucideChevronRight />
             </span>
           </button>
         </div>

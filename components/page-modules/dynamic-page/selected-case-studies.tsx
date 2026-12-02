@@ -5,6 +5,7 @@ import {
 } from "@/sanity/lib/sanity.types";
 import CaseStudyCard from "../case-study/case-study-card";
 import Link from "next/link";
+import { LucideChevronRight } from "lucide-react";
 
 interface SelectedCaseStudiesProps {
   title?: string;
@@ -46,7 +47,7 @@ export default function SelectedCaseStudies({
             className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container"
             href="/case-study"
           >
-            View full case studies →
+            View full case studies <LucideChevronRight />
           </Link>
         </div>
       )}

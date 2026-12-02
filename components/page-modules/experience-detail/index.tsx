@@ -4,6 +4,7 @@ import ImpactMetric from "./impact-metric";
 import Resume from "./resume";
 import Link from "next/link";
 import RelatedCaseStudy from "../case-study-detail/related-case-study";
+import { LucideChevronLeft } from "lucide-react";
 
 export default function ExperienceDetail({
   brief,
@@ -28,7 +29,9 @@ export default function ExperienceDetail({
             data-path="work-index"
             href="/experience"
           >
-            <span aria-hidden="true">←</span>{" "}
+            <span aria-hidden="true">
+              <LucideChevronLeft />
+            </span>{" "}
             <span>Back to Experience</span>{" "}
           </Link>
         </div>
