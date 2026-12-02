@@ -44,7 +44,7 @@ export default function SelectedCaseStudies({
             {title}
           </h2>
           <Link
-            className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container"
+            className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container flex"
             href="/case-study"
           >
             View full case studies <LucideChevronRight />

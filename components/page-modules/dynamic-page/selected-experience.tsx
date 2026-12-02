@@ -31,7 +31,7 @@ export default function SelectedExperience({
           {title}
         </h2>
         <Link
-          className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container"
+          className="whitespace-nowrap font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary-container flex"
           href="/experience"
         >
           View full history <LucideChevronRight />
