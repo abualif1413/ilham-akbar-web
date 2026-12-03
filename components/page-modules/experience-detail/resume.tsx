@@ -46,7 +46,7 @@ export default function Resume({
       {skills && skills.length > 0 && (
         <div className="flex flex-col gap-space-md">
           <h2 className="font-headline-sm text-headline-sm text-on-surface">
-            Core Technologies/Skills/Methodolgies/Approaches Used
+            Core Technologies / Skills / Methodolgies / Approaches Used
           </h2>
           <div className="flex flex-wrap gap-space-sm">
             {skills?.map((skill) => (
