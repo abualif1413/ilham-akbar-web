@@ -16,6 +16,7 @@
     "@mux/mux-video-react": "^0.31.6",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^5.31.2",
+    "@vercel/analytics": "^2.0.1",
     "ai": "^7.0.140",
     "ai-sdk-ollama": "^4.5.0",
     "classnames": "^2.5.1",

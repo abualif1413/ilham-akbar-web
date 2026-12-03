@@ -1,4 +1,5 @@
 import NextTopLoader from "nextjs-toploader";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/layouts/navbar";
 import Footer from "@/components/layouts/footer";
 import dynamic from "next/dynamic";
@@ -20,6 +21,7 @@ export default function RootLayout({
   );
   return (
     <>
+      <Analytics />
       <NextTopLoader
         color="#b45309"
         initialPosition={0.08}
