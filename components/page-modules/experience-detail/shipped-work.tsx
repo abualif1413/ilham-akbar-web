@@ -73,6 +73,9 @@ function ShippedCard({
 export default function ShippedWork({
   shippedWork,
 }: Pick<NonNullable<DETAIL_EXPERIENCE_QUERY_RESULT>, "shippedWork">) {
+  if (!shippedWork || shippedWork.length === 0) {
+    return null;
+  }
   return (
     <div className="flex flex-col gap-space-lg">
       <div className="flex flex-col gap-space-xs">

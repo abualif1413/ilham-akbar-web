@@ -46,8 +46,7 @@ export default function DetailExperience({
               <div className="w-full md:w-1/4 flex flex-col gap-space-xs shrink-0">
                 {experience.from && experience.until && (
                   <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    {format(experience.from, "MMM yyyy")} –
-                    {format(experience.until, "MMM yyyy")}
+                    {`${format(experience.from, "MMM yyyy")} - ${format(experience.until, "MMM yyyy")}`}
                   </span>
                 )}
                 <div className="flex flex-col gap-space-xs">
