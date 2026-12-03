@@ -94,7 +94,7 @@ export default function DetailExperience({
                   )}
                 {experience.skills && experience.skills.length > 0 && (
                   <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
-                    {experience.skills.slice(0, 4).map((skill) => (
+                    {experience.skills.slice(0, 10).map((skill) => (
                       <Fragment key={skill}>
                         <span className="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
                           {skill}

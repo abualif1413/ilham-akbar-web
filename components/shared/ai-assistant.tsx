@@ -28,17 +28,17 @@ export default function AIAssistant() {
         <div className="bg-stone-900 text-stone-100 px-4 py-3.5 flex items-center justify-between border-b border-stone-800">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center font-label-md text-label-md font-bold text-stone-100">
-              IA
+              M
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span className="font-title-md text-title-md font-semibold tracking-tight text-white">
-                  Ask AI Assistant
+                  Ask Makmur
                 </span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               </div>
               <span className="font-label-sm text-label-sm text-stone-400">
-                Grounded in verified experience
+                He'd be happy to assist
               </span>
             </div>
           </div>
@@ -59,10 +59,10 @@ export default function AIAssistant() {
           <div className="p-3.5 rounded-xl bg-white border border-stone-200/80 font-body-md text-body-md text-stone-700 leading-relaxed shadow-sm">
             <p className="font-medium text-stone-900 mb-1.5 flex items-center gap-1.5 font-label-lg text-label-lg">
               <LucideSparkles size={18} className="text-[#b35d26]" />
-              Verified Career Grounding
+              Hi, I'm Makmur (work in progress)
             </p>
-            Hi! Ask me anything about Ilham's frontend architecture,
-            micro-frontends, WCAG compliance, or full-stack work.
+            Ask me anything about Ilham's experiences, skills, and previous
+            works.
           </div>
           <div className="flex flex-col gap-2 pt-1">
             <span className="font-label-sm text-label-sm font-medium text-stone-500 uppercase tracking-wider px-1">
@@ -123,7 +123,7 @@ export default function AIAssistant() {
           onClick={() => setIsShow((prev) => !prev)}
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Talk to my assistant</span>
+          <span>Talk to Makmur (work in progress)</span>
           <span aria-hidden="true" className="text-stone-400 font-mono text-xs">
             ↵
           </span>
