@@ -56,9 +56,11 @@ export default function HeroVideo({ videoHook }: Pick<HeroProps, "videoHook">) {
         </div>
       </button>
 
-      <p className="font-label-md text-label-md text-on-surface-variant mt-space-sm">
-        2-min intro: Engineering approach &amp; background
-      </p>
+      {videoHook.videoCaption && (
+        <p className="font-label-md text-label-md text-on-surface-variant mt-space-sm">
+          {videoHook.videoCaption}
+        </p>
+      )}
     </div>
   );
 }

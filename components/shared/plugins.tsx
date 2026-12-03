@@ -15,33 +15,25 @@ export const MDComponentPlugin: Components = {
     />
   ),
   p: ({ node, ...props }) => (
-    <p
-      className="font-body-md text-body-md text-on-surface-variant mb-space-md"
-      {...props}
-    />
+    <p className="font-body-md text-body-md mb-space-md" {...props} />
   ),
 
   h3: ({ node, ...props }) => (
-    <h3
-      className="font-headline-sm text-headline-sm text-on-surface"
-      {...props}
-    />
+    <h3 className="font-headline-sm text-headline-sm" {...props} />
   ),
 
-  h4: ({ node, ...props }) => (
-    <h4 className="font-bold text-on-surface" {...props} />
-  ),
+  h4: ({ node, ...props }) => <h4 className="font-bold" {...props} />,
 
   ul: ({ node, ...props }) => (
     <ul
-      className="flex flex-col gap-3 pl-5 list-disc font-body-md text-body-md text-on-surface-variant mb-space-md"
+      className="flex flex-col gap-3 pl-5 list-disc font-body-md text-body-md mb-space-md"
       {...props}
     />
   ),
 
   ol: ({ node, ...props }) => (
     <ol
-      className="flex flex-col gap-3 pl-5 list-decimal font-body-md text-body-md text-on-surface-variant mb-space-md"
+      className="flex flex-col gap-3 pl-5 list-decimal font-body-md text-body-md mb-space-md"
       {...props}
     />
   ),
@@ -68,14 +60,12 @@ export const MDComponentPlugin: Components = {
 
   th: ({ node, ...props }) => (
     <th
-      className="py-2.5 px-6 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+      className="py-2.5 px-6 font-label-sm text-label-sm uppercase tracking-wider"
       {...props}
     />
   ),
 
-  td: ({ node, ...props }) => (
-    <td className="py-2.5 px-6 text-on-surface" {...props} />
-  ),
+  td: ({ node, ...props }) => <td className="py-2.5 px-6" {...props} />,
 
   blockquote: ({ node, ...props }) => (
     <blockquote

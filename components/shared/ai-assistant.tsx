@@ -1,5 +1,10 @@
 "use client";
 
+import { DefaultChatTransport } from "ai";
+import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import remarkGfm from "remark-gfm";
+import { useChat } from "@ai-sdk/react";
 import classNames from "classnames";
 import {
   LucideArrowUp,
@@ -7,10 +12,50 @@ import {
   LucideSparkles,
   LucideX,
 } from "lucide-react";
-import { useState } from "react";
+import {
+  SubmitEventHandler,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { partsToMessage } from "@/utils/chat-utils";
+import { MDComponentPlugin } from "./plugins";
 
 export default function AIAssistant() {
+  const [prompt, setPrompt] = useState("");
   const [isShow, setIsShow] = useState(false);
+  const messageEndRef = useRef<HTMLDivElement | null>(null);
+
+  const chatId = useMemo(
+    () => `chat-${Math.random().toString(36).substring(2, 9)}`,
+    [],
+  );
+
+  const { messages, sendMessage, status } = useChat({
+    id: chatId,
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+    }),
+  });
+
+  const lastMessage = messages[messages.length - 1];
+  const isWaitingFirstToken =
+    status === "submitted" ||
+    (status === "streaming" && lastMessage?.role !== "assistant");
+
+  useEffect(() => {
+    messageEndRef?.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [messages]);
+
+  const onPrompt: SubmitEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    console.log("prompt", prompt);
+    sendMessage({ text: prompt });
+    setPrompt("");
+  };
   return (
     <div
       className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 font-sans"
@@ -59,53 +104,73 @@ export default function AIAssistant() {
           <div className="p-3.5 rounded-xl bg-white border border-stone-200/80 font-body-md text-body-md text-stone-700 leading-relaxed shadow-sm">
             <p className="font-medium text-stone-900 mb-1.5 flex items-center gap-1.5 font-label-lg text-label-lg">
               <LucideSparkles size={18} className="text-[#b35d26]" />
-              Hi, I'm Makmur (work in progress)
+              Hi, I'm Makmur
             </p>
             Ask me anything about Ilham's experiences, skills, and previous
             works.
           </div>
-          <div className="flex flex-col gap-2 pt-1">
-            <span className="font-label-sm text-label-sm font-medium text-stone-500 uppercase tracking-wider px-1">
-              Suggested queries
-            </span>
-            <button
-              className="fab-starter-pill font-label-md text-label-md text-left bg-stone-100 hover:bg-stone-200/80 text-stone-800 px-3.5 py-2 rounded-lg border border-stone-200 transition-colors cursor-pointer"
-              type="button"
+
+          {messages.map((message) =>
+            message.role === "user" ? (
+              <div className="flex justify-end" key={message.id}>
+                <div className="max-w-[85%] p-3.5 pb-0 rounded-xl bg-stone-900 text-stone-100 font-body-md text-body-md leading-relaxed shadow-sm">
+                  <ReactMarkdown
+                    rehypePlugins={[rehypeRaw]}
+                    remarkPlugins={[remarkGfm]}
+                    components={MDComponentPlugin}
+                  >
+                    {partsToMessage(message.parts)}
+                  </ReactMarkdown>
+                </div>
+              </div>
+            ) : (
+              <div
+                className="p-3.5  pb-0 rounded-xl bg-white border border-stone-200/80 font-body-md text-body-md text-stone-800 leading-relaxed shadow-sm"
+                key={message.id}
+              >
+                <div className="font-label-sm text-label-sm uppercase font-bold tracking-wider text-[#b35d26] mb-1">
+                  Makmur
+                </div>
+                <ReactMarkdown
+                  rehypePlugins={[rehypeRaw]}
+                  remarkPlugins={[remarkGfm]}
+                  components={MDComponentPlugin}
+                >
+                  {partsToMessage(message.parts)}
+                </ReactMarkdown>
+              </div>
+            ),
+          )}
+
+          {isWaitingFirstToken && (
+            <div
+              aria-label="AI is thinking"
+              className="bg-white border border-stone-200 rounded-xl px-4 py-3 w-fit shadow-sm flex items-center gap-1.5"
+              role="status"
             >
-              How did you scale micro-frontends at Streamotion?
-            </button>
-            <button
-              className="fab-starter-pill font-label-md text-label-md text-left bg-stone-100 hover:bg-stone-200/80 text-stone-800 px-3.5 py-2 rounded-lg border border-stone-200 transition-colors cursor-pointer"
-              type="button"
-            >
-              What drove the 97% WCAG compliance?
-            </button>
-            <button
-              className="fab-starter-pill font-label-md text-label-md text-left bg-stone-100 hover:bg-stone-200/80 text-stone-800 px-3.5 py-2 rounded-lg border border-stone-200 transition-colors cursor-pointer"
-              type="button"
-            >
-              What production AI workflows have you built?
-            </button>
-          </div>
-          <div
-            className="hidden p-3.5 rounded-xl bg-white border border-stone-200/80 font-body-md text-body-md text-stone-800 leading-relaxed shadow-sm"
-            id="fab-ai-response"
-          >
-            <div className="font-label-sm text-label-sm uppercase font-bold tracking-wider text-[#b35d26] mb-1">
-              Verified Answer
+              {[1, 2, 3].map((num) => (
+                <span
+                  key={num}
+                  className="w-1.5 h-1.5 rounded-full bg-stone-500 animate-pulse [animation-delay:0ms]"
+                ></span>
+              ))}
             </div>
-            <p id="fab-ai-answer-text"></p>
-          </div>
+          )}
+
+          <div ref={messageEndRef} />
         </div>
         <form
           className="p-3.5 bg-white border-t border-stone-200 flex items-center gap-2"
           id="fab-ai-form"
+          onSubmit={onPrompt}
         >
           <input
             className="font-body-md text-body-md px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-lg flex-1 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors"
             id="fab-ai-input"
-            placeholder="e.g., How do you handle Core Web Vitals?"
+            placeholder="Your question here"
             type="text"
+            onChange={(e) => setPrompt(e.target.value)}
+            value={prompt}
           />
           <button
             className="px-3.5 py-2.5 bg-stone-900 text-white rounded-lg font-label-md text-label-md font-medium hover:bg-stone-800 transition-colors flex items-center justify-center cursor-pointer gap-1"
@@ -123,7 +188,7 @@ export default function AIAssistant() {
           onClick={() => setIsShow((prev) => !prev)}
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Talk to Makmur (work in progress)</span>
+          <span>Talk to Makmur</span>
           <span aria-hidden="true" className="text-stone-400 font-mono text-xs">
             ↵
           </span>
@@ -139,23 +204,6 @@ export default function AIAssistant() {
           <LucideMessageCircle size={24} />
         </button>
       </div>
-      {/* <script>
-		(function() {
-			var trigger = document.getElementById('fab-ai-trigger');
-			var flyout = document.getElementById('fab-ai-flyout');
-			var closeBtn = document.getElementById('fab-ai-close');
-			if(trigger && flyout) {
-				trigger.addEventListener('click', function() {
-					flyout.classList.toggle('hidden');
-				});
-			}
-			if(closeBtn && flyout) {
-				closeBtn.addEventListener('click', function() {
-					flyout.classList.add('hidden');
-				});
-			}
-		})();
-		</script> */}
     </div>
   );
 }

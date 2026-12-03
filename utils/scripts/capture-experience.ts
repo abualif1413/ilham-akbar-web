@@ -1,13 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import "dotenv/config";
-import {
-  EXPERIENCE_FOR_RAG_QUERY,
-  experienceQuery,
-} from "../queries/experience";
 import { client } from "@/sanity/lib/client";
-import { EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
-import { EXPERIMENTAL_API_WARNING } from "next-sanity";
 
 (async () => {
   const data = await client.fetch(
@@ -17,6 +11,10 @@ import { EXPERIMENTAL_API_WARNING } from "next-sanity";
   role,
   brief,
   bulletPoints,
+  detailBulletPoints[]{
+    sectionName,
+    points,
+  },
   company,
   via,
   locationDescription,
