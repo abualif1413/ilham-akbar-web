@@ -10,6 +10,7 @@ export default function ExperienceDetail({
   brief,
   company,
   bulletPoints,
+  detailBulletPoints,
   from,
   role,
   locationDescription,
@@ -46,7 +47,7 @@ export default function ExperienceDetail({
         <ImpactMetric impactBoards={impactBoards} />
         <Resume
           brief={brief}
-          bulletPoints={bulletPoints}
+          detailBulletPoints={detailBulletPoints}
           skills={skills}
           shippedWork={shippedWork}
         />

@@ -1,8 +1,8 @@
+import { Fragment } from "react";
 import classNames from "classnames";
 import { format } from "date-fns";
 import { LucideChevronRight } from "lucide-react";
 import Link from "next/link";
-import React from "react";
 
 interface DetailExperienceProps {
   _id: string;
@@ -87,21 +87,19 @@ export default function DetailExperience({
                 {experience.bulletPoints &&
                   experience.bulletPoints.length > 0 && (
                     <ul className="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant list-disc pl-5">
-                      {experience.bulletPoints
-                        ?.slice(0, 4)
-                        .map((bulletPoint) => (
-                          <li key={bulletPoint}>{bulletPoint}</li>
-                        ))}
+                      {experience.bulletPoints.map((bulletPoint) => (
+                        <li key={bulletPoint}>{bulletPoint}</li>
+                      ))}
                     </ul>
                   )}
                 {experience.skills && experience.skills.length > 0 && (
                   <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
                     {experience.skills.slice(0, 4).map((skill) => (
-                      <React.Fragment key={skill}>
+                      <Fragment key={skill}>
                         <span className="px-space-sm py-space-xs rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
                           {skill}
                         </span>
-                      </React.Fragment>
+                      </Fragment>
                     ))}
                   </div>
                 )}
@@ -111,7 +109,7 @@ export default function DetailExperience({
                     data-path="work-detail"
                     href={`/experience/${experience._id}`}
                   >
-                    <span>View role details</span>
+                    <span>View role details and more achievements</span>
                     <span aria-hidden="true">
                       <LucideChevronRight />
                     </span>

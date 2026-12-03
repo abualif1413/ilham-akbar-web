@@ -218,6 +218,11 @@ export type Experience = {
   brief?: string;
   locationDescription?: string;
   bulletPoints?: Array<string>;
+  detailBulletPoints?: Array<{
+    sectionName?: string;
+    points?: Array<string>;
+    _key: string;
+  }>;
   skills?: Array<string>;
   impactBoards?: Array<{
     metric?: string;
@@ -597,6 +602,11 @@ export type DETAIL_EXPERIENCE_QUERY_RESULT = {
   brief?: string;
   locationDescription?: string;
   bulletPoints?: Array<string>;
+  detailBulletPoints?: Array<{
+    sectionName?: string;
+    points?: Array<string>;
+    _key: string;
+  }>;
   skills?: Array<string>;
   impactBoards?: Array<{
     metric?: string;
@@ -618,6 +628,47 @@ export type DETAIL_EXPERIENCE_QUERY_RESULT = {
     subTitle: string | null;
   } | null;
 } | null;
+
+// Source: utils/queries/experience.ts
+// Variable: EXPERIENCE_QUERY
+// Query: *[_type == "experience"]{  ...}
+export type EXPERIENCE_QUERY_RESULT = Array<{
+  _id: string;
+  _type: "experience";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  from?: string;
+  until?: string;
+  company?: string;
+  via?: string;
+  role?: string;
+  brief?: string;
+  locationDescription?: string;
+  bulletPoints?: Array<string>;
+  detailBulletPoints?: Array<{
+    sectionName?: string;
+    points?: Array<string>;
+    _key: string;
+  }>;
+  skills?: Array<string>;
+  impactBoards?: Array<{
+    metric?: string;
+    headline?: string;
+    hook?: string;
+    category?: string;
+    _key: string;
+  }>;
+  shippedWork?: Array<{
+    url?: string;
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    _key: string;
+  }>;
+  relatedCaseStudy?: CaseStudyReference;
+}>;
 
 // Source: utils/queries/expertise-query.ts
 // Variable: EXPERTISE_QUERY
@@ -764,6 +815,7 @@ declare module "@sanity/client" {
     '\n  count(*[_type == "caseStudy"] | order(dateOfPost desc, _createdAt desc))\n': CASE_STUDIES_COUNT_QUERY_RESULT;
     '\n*[_type == "caseStudy" && _id == $caseStudyId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_CASE_STUDY_QUERY_RESULT;
     '\n*[_type == "experience" && _id == $experienceId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_EXPERIENCE_QUERY_RESULT;
+    '\n*[_type == "experience"]{\n  ...\n}\n': EXPERIENCE_QUERY_RESULT;
     '\n*[_type == "expertise"] | order(_createdAt asc){\n  ...,\n  experiences[]->{\n    _id,\n    title,\n    from,\n    until,\n    role,\n    company,\n  },\n  relatedCaseStudy->{\n    _id,\n    title,\n    subTitle,\n  }\n}\n': EXPERTISE_QUERY_RESULT;
     '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      },\n      videoHook{\n        videoUrl,\n        videoCaption\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "selectedCaseStudy" => {\n      ...,\n      caseStudies[]->{\n        _id,\n        title,\n        subTitle,\n        fieldOfStudy,\n        featuredImage,\n        minuteRead\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
   }

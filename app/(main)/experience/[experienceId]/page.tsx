@@ -56,5 +56,6 @@ export default async function ExperienceDetailPage({
   if (!detailExperiencePage) {
     return redirect("/404");
   }
+
   return <ExperienceDetail {...stegaClean(detailExperiencePage)} />;
 }

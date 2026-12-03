@@ -52,6 +52,29 @@ export const experienceSchema: SchemaTypeDefinition = {
       of: [{ type: "text" }],
     },
     {
+      name: "detailBulletPoints",
+      title: "Detail Bullet Points",
+      type: "array",
+      of: [
+        {
+          type: "document",
+          fields: [
+            {
+              name: "sectionName",
+              title: "Section Name",
+              type: "string",
+            },
+            {
+              name: "points",
+              title: "Points",
+              type: "array",
+              of: [{ type: "string" }],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "skills",
       title: "Skills",
       type: "array",

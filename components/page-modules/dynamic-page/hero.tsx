@@ -1,8 +1,8 @@
-import MuxVideo from "@mux/mux-video-react";
 import classNames from "classnames";
 import Link from "next/link";
+import HeroVideo from "./hero-video";
 
-interface HeroProps {
+export interface HeroProps {
   _id: string;
   _type: "heroContent";
   siteWideTitle: string | null;
@@ -28,19 +28,19 @@ export default function Hero({
   videoHook,
 }: HeroProps) {
   return (
-    <section className="mx-auto w-full max-w-[1120px] px-margin pb-[112px] pt-space-xl">
-      <div className="flex flex-col items-start gap-space-xl lg:flex-row lg:items-center">
-        <div className="flex w-full flex-col gap-space-md lg:w-[62%]">
+    <section className="w-full max-w-[1120px] mx-auto px-margin pt-space-xl pb-[112px]">
+      <div className="flex flex-col gap-space-lg lg:gap-space-xl justify-between gap-8">
+        <div className="w-full flex flex-col gap-space-md max-w-3xl">
           <p className="font-label-md text-label-md uppercase tracking-[0.08em] text-on-surface-variant">
             {siteWideTitle}
           </p>
           <h1 className="font-display-lg text-display-lg text-on-surface">
             {heroText}
           </h1>
-          <p className="max-w-[58ch] font-body-lg text-body-lg text-on-surface-variant">
+          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-[58ch]">
             {heroDescription}
           </p>
-          <div className="flex flex-wrap items-center gap-space-sm md:gap-space-md pt-space-sm">
+          <div className="flex flex-wrap items-center gap-space-lg pt-space-sm">
             {heroCTA?.map((cta) => (
               <Link
                 className={classNames({
@@ -57,21 +57,7 @@ export default function Hero({
             ))}
           </div>
         </div>
-
-        {videoHook && videoHook.videoUrl && (
-          <div className="flex w-full flex-col lg:w-[38%]">
-            <MuxVideo
-              src={videoHook?.videoUrl}
-              playsInline
-              controls
-              className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-[1.02] rounded-lg"
-            />
-
-            <p className="mt-space-sm font-label-md text-label-md text-on-surface-variant">
-              {videoHook?.videoCaption ?? ""}
-            </p>
-          </div>
-        )}
+        <HeroVideo videoHook={videoHook} />
       </div>
     </section>
   );

@@ -1,20 +1,15 @@
 import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import ShippedWork from "./shipped-work";
-
-interface ResumeProps {
-  brief?: string;
-  bulletPoints?: Array<string>;
-  skills?: Array<string>;
-}
+import AccordionResumePoint from "./accordion-resume-point";
 
 export default function Resume({
   brief,
-  bulletPoints,
+  detailBulletPoints,
   skills,
   shippedWork,
 }: Pick<
   NonNullable<DETAIL_EXPERIENCE_QUERY_RESULT>,
-  "brief" | "bulletPoints" | "skills" | "shippedWork"
+  "brief" | "detailBulletPoints" | "skills" | "shippedWork"
 >) {
   return (
     <section className="flex flex-col gap-space-xl max-w-[820px]">
@@ -29,16 +24,20 @@ export default function Resume({
         </div>
       )}
 
-      {bulletPoints && bulletPoints.length > 0 && (
+      {detailBulletPoints && detailBulletPoints.length > 0 && (
         <div className="flex flex-col gap-space-md">
           <h2 className="font-headline-sm text-headline-sm text-on-surface">
             Key Engineering Achievements
           </h2>
-          <ul className="flex flex-col gap-space-md font-body-lg text-body-lg text-on-surface list-disc pl-5 marker:text-primary-container">
-            {bulletPoints?.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
+          <div className="flex flex-col border-t border-outline-variant/40">
+            {detailBulletPoints.map((point) => (
+              <AccordionResumePoint
+                key={point._key}
+                sectionName={point.sectionName}
+                points={point.points}
+              />
             ))}
-          </ul>
+          </div>
         </div>
       )}
 
