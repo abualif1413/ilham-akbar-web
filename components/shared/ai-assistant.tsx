@@ -36,10 +36,13 @@ export default function AIAssistant() {
     [],
   );
 
-  const promptRows = useMemo(
-    () => Math.ceil(prompt.length / CHAR_PER_ROW) % MAX_ROW,
-    [prompt],
-  );
+  const promptRows = useMemo(() => {
+    const numOfReturn = prompt.split("\n").length - 1;
+    const calculateLine = Math.ceil(prompt.length / CHAR_PER_ROW);
+    const totalLine = numOfReturn + calculateLine;
+
+    return totalLine > MAX_ROW ? MAX_ROW : totalLine;
+  }, [prompt]);
 
   const { messages, sendMessage, status } = useChat({
     id: chatId,
@@ -178,7 +181,7 @@ export default function AIAssistant() {
             placeholder="Your question here"
             onChange={(e) => setPrompt(e.target.value)}
             onKeyUp={(e) => {
-              if (e.key === "Enter") {
+              if (e.key === "Enter" && !e.shiftKey) {
                 sendMessage({ text: prompt });
                 setPrompt("");
               }
