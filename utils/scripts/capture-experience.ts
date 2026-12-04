@@ -38,5 +38,5 @@ import { client } from "@/sanity/lib/client";
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(data), "utf-8");
 
-  console.log("success write data");
+  console.info("success write data");
 })();

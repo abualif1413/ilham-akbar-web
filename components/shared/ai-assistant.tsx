@@ -8,6 +8,7 @@ import { useChat } from "@ai-sdk/react";
 import classNames from "classnames";
 import {
   LucideArrowUp,
+  LucideBotMessageSquare,
   LucideMessageCircle,
   LucideSparkles,
   LucideX,
@@ -27,9 +28,17 @@ export default function AIAssistant() {
   const [isShow, setIsShow] = useState(false);
   const messageEndRef = useRef<HTMLDivElement | null>(null);
 
+  const CHAR_PER_ROW = 45;
+  const MAX_ROW = 5;
+
   const chatId = useMemo(
     () => `chat-${Math.random().toString(36).substring(2, 9)}`,
     [],
+  );
+
+  const promptRows = useMemo(
+    () => Math.ceil(prompt.length / CHAR_PER_ROW) % MAX_ROW,
+    [prompt],
   );
 
   const { messages, sendMessage, status } = useChat({
@@ -52,7 +61,7 @@ export default function AIAssistant() {
 
   const onPrompt: SubmitEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    console.log("prompt", prompt);
+
     sendMessage({ text: prompt });
     setPrompt("");
   };
@@ -80,7 +89,6 @@ export default function AIAssistant() {
                 <span className="font-title-md text-title-md font-semibold tracking-tight text-white">
                   Ask Makmur
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               </div>
               <span className="font-label-sm text-label-sm text-stone-400">
                 He'd be happy to assist
@@ -103,7 +111,7 @@ export default function AIAssistant() {
         >
           <div className="p-3.5 rounded-xl bg-white border border-stone-200/80 font-body-md text-body-md text-stone-700 leading-relaxed shadow-sm">
             <p className="font-medium text-stone-900 mb-1.5 flex items-center gap-1.5 font-label-lg text-label-lg">
-              <LucideSparkles size={18} className="text-[#b35d26]" />
+              <LucideBotMessageSquare size={20} />
               Hi, I'm Makmur
             </p>
             Ask me anything about Ilham's experiences, skills, and previous
@@ -160,17 +168,23 @@ export default function AIAssistant() {
           <div ref={messageEndRef} />
         </div>
         <form
-          className="p-3.5 bg-white border-t border-stone-200 flex items-center gap-2"
+          className="p-3.5 bg-white border-t border-stone-200 flex items-start gap-2"
           id="fab-ai-form"
           onSubmit={onPrompt}
         >
-          <input
+          <textarea
             className="font-body-md text-body-md px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-lg flex-1 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors"
             id="fab-ai-input"
             placeholder="Your question here"
-            type="text"
             onChange={(e) => setPrompt(e.target.value)}
+            onKeyUp={(e) => {
+              if (e.key === "Enter") {
+                sendMessage({ text: prompt });
+                setPrompt("");
+              }
+            }}
             value={prompt}
+            rows={promptRows || 1}
           />
           <button
             className="px-3.5 py-2.5 bg-stone-900 text-white rounded-lg font-label-md text-label-md font-medium hover:bg-stone-800 transition-colors flex items-center justify-center cursor-pointer gap-1"
@@ -187,7 +201,6 @@ export default function AIAssistant() {
           type="button"
           onClick={() => setIsShow((prev) => !prev)}
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Talk to Makmur</span>
           <span aria-hidden="true" className="text-stone-400 font-mono text-xs">
             ↵
@@ -200,7 +213,6 @@ export default function AIAssistant() {
           type="button"
           onClick={() => setIsShow((prev) => !prev)}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-stone-900 absolute top-0.5 right-0.5"></span>
           <LucideMessageCircle size={24} />
         </button>
       </div>
