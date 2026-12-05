@@ -31,6 +31,9 @@ export const pageSchema: SchemaTypeDefinition = {
               type: "selectedCaseStudy",
             },
             {
+              type: "selectedExpertise",
+            },
+            {
               type: "detailExperience",
             },
             {

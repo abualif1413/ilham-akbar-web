@@ -6,6 +6,7 @@ import { PAGE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import { ComponentType } from "react";
 import PageHeading from "./page-heading";
 import DetailExperience from "./detail-experience";
+import SelectedExpertise from "./selected-expertise";
 
 export default function DynamicPage({
   components,
@@ -25,6 +26,7 @@ export default function DynamicPage({
           pageHeading: PageHeading as ComponentType,
           detailExperience: DetailExperience as ComponentType,
           selectedCaseStudy: SelectedCaseStudies as ComponentType,
+          selectedExpertise: SelectedExpertise as ComponentType,
         };
 
         const DynamicComponent = componentMap[componentType];

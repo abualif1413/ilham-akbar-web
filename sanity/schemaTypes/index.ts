@@ -11,6 +11,7 @@ import { caseStudySchema } from "./case-study-schema";
 import { selectedCaseStudySchema } from "./selected-case-study-schema";
 import { imageBucketSchema } from "./image-bucket-schema";
 import { expertiseSchema } from "./expertise-schema";
+import { selectedExpertiseSchema } from "./selected-expertise-schema";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -20,6 +21,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     experienceSchema,
     selectedExperienceSchema,
     selectedCaseStudySchema,
+    selectedExpertiseSchema,
     detailExperienceSchema,
     pageSchema,
     pageHeadingSchema,

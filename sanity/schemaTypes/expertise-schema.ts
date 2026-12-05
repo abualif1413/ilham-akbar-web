@@ -42,4 +42,14 @@ export const expertiseSchema: SchemaTypeDefinition = {
       to: [{ type: "caseStudy" }],
     },
   ],
+  preview: {
+    select: {
+      expertiseDetail: "expertiseDetail",
+    },
+    prepare({ expertiseDetail }) {
+      return {
+        title: expertiseDetail || "Untitled",
+      };
+    },
+  },
 };

@@ -130,6 +130,13 @@ export type SelectedCaseStudyReference = {
   [internalGroqTypeReferenceTo]?: "selectedCaseStudy";
 };
 
+export type SelectedExpertiseReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "selectedExpertise";
+};
+
 export type DetailExperienceReference = {
   _ref: string;
   _type: "reference";
@@ -156,6 +163,7 @@ export type Page = {
     | ImpactStripReference
     | SelectedExperienceReference
     | SelectedCaseStudyReference
+    | SelectedExpertiseReference
     | DetailExperienceReference
     | PageHeadingReference
   >;
@@ -172,6 +180,27 @@ export type DetailExperience = {
     {
       _key: string;
     } & ExperienceReference
+  >;
+};
+
+export type ExpertiseReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "expertise";
+};
+
+export type SelectedExpertise = {
+  _id: string;
+  _type: "selectedExpertise";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  expertises?: Array<
+    {
+      _key: string;
+    } & ExpertiseReference
   >;
 };
 
@@ -452,10 +481,13 @@ export type AllSanitySchemaTypes =
   | ImpactStripReference
   | SelectedExperienceReference
   | SelectedCaseStudyReference
+  | SelectedExpertiseReference
   | DetailExperienceReference
   | PageHeadingReference
   | Page
   | DetailExperience
+  | ExpertiseReference
+  | SelectedExpertise
   | SelectedCaseStudy
   | SelectedExperience
   | Experience
@@ -700,7 +732,7 @@ export type EXPERTISE_QUERY_RESULT = Array<{
 
 // Source: utils/queries/page-query.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && title == $title][0]{  _id,  title,  components[]->{    _id,    _type,    _type == "heroContent" => {      siteWideTitle,      heroText,      heroDescription,      heroCTA[]{        _key,        heroCtaLabel,        heroCtaUrl,        heroCtaType      },      videoHook{        videoUrl,        videoCaption      }    },    _type == "impactStrip" => {      title,      impactList[]{        _key,        impactValue,        impactDescription      }    },    _type == "selectedExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    },    _type == "selectedCaseStudy" => {      ...,      caseStudies[]->{        _id,        title,        subTitle,        fieldOfStudy,        featuredImage,        minuteRead      }    },    _type == "pageHeading" => {      heading,      subHeading    },    _type == "detailExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    }  }}
+// Query: *[_type == "page" && title == $title][0]{  _id,  title,  components[]->{    _id,    _type,    _type == "heroContent" => {      siteWideTitle,      heroText,      heroDescription,      heroCTA[]{        _key,        heroCtaLabel,        heroCtaUrl,        heroCtaType      },      videoHook{        videoUrl,        videoCaption      }    },    _type == "impactStrip" => {      title,      impactList[]{        _key,        impactValue,        impactDescription      }    },    _type == "selectedExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    },    _type == "selectedCaseStudy" => {      ...,      caseStudies[]->{        _id,        title,        subTitle,        fieldOfStudy,        featuredImage,        minuteRead      }    },    _type == "selectedExpertise" => {      title,      expertises[]->{        _id,        baseField,        experiences[]->{          _id,          title,          from,          until,          role,          company,        },        relatedCaseStudy->{          _id,          title,          subTitle,        },        expertiseDescription,        expertiseDetail,        skills,      }    },    _type == "pageHeading" => {      heading,      subHeading    },    _type == "detailExperience" => {      title,      experiences[]->{        _id,        title,        from,        until,        company,        via,        role,        brief,        bulletPoints,        skills,        locationDescription      }    }  }}
 export type PAGE_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -804,6 +836,31 @@ export type PAGE_QUERY_RESULT = {
           locationDescription: string | null;
         }> | null;
       }
+    | {
+        _id: string;
+        _type: "selectedExpertise";
+        title: string | null;
+        expertises: Array<{
+          _id: string;
+          baseField: string | null;
+          experiences: Array<{
+            _id: string;
+            title: string | null;
+            from: string | null;
+            until: string | null;
+            role: string | null;
+            company: string | null;
+          }> | null;
+          relatedCaseStudy: {
+            _id: string;
+            title: string | null;
+            subTitle: string | null;
+          } | null;
+          expertiseDescription: string | null;
+          expertiseDetail: string | null;
+          skills: Array<string> | null;
+        }> | null;
+      }
   > | null;
 } | null;
 
@@ -817,6 +874,6 @@ declare module "@sanity/client" {
     '\n*[_type == "experience" && _id == $experienceId][0]{\n  ...,\n  relatedCaseStudy -> {\n    _id,\n    title,\n    subTitle\n  }\n}\n': DETAIL_EXPERIENCE_QUERY_RESULT;
     '\n*[_type == "experience"]{\n  ...\n}\n': EXPERIENCE_QUERY_RESULT;
     '\n*[_type == "expertise"] | order(_createdAt asc){\n  ...,\n  experiences[]->{\n    _id,\n    title,\n    from,\n    until,\n    role,\n    company,\n  },\n  relatedCaseStudy->{\n    _id,\n    title,\n    subTitle,\n  }\n}\n': EXPERTISE_QUERY_RESULT;
-    '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      },\n      videoHook{\n        videoUrl,\n        videoCaption\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "selectedCaseStudy" => {\n      ...,\n      caseStudies[]->{\n        _id,\n        title,\n        subTitle,\n        fieldOfStudy,\n        featuredImage,\n        minuteRead\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
+    '\n*[_type == "page" && title == $title][0]{\n  _id,\n  title,\n  components[]->{\n    _id,\n    _type,\n    _type == "heroContent" => {\n      siteWideTitle,\n      heroText,\n      heroDescription,\n      heroCTA[]{\n        _key,\n        heroCtaLabel,\n        heroCtaUrl,\n        heroCtaType\n      },\n      videoHook{\n        videoUrl,\n        videoCaption\n      }\n    },\n    _type == "impactStrip" => {\n      title,\n      impactList[]{\n        _key,\n        impactValue,\n        impactDescription\n      }\n    },\n    _type == "selectedExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    },\n    _type == "selectedCaseStudy" => {\n      ...,\n      caseStudies[]->{\n        _id,\n        title,\n        subTitle,\n        fieldOfStudy,\n        featuredImage,\n        minuteRead\n      }\n    },\n    _type == "selectedExpertise" => {\n      title,\n      expertises[]->{\n        _id,\n        baseField,\n        experiences[]->{\n          _id,\n          title,\n          from,\n          until,\n          role,\n          company,\n        },\n        relatedCaseStudy->{\n          _id,\n          title,\n          subTitle,\n        },\n        expertiseDescription,\n        expertiseDetail,\n        skills,\n      }\n    },\n    _type == "pageHeading" => {\n      heading,\n      subHeading\n    },\n    _type == "detailExperience" => {\n      title,\n      experiences[]->{\n        _id,\n        title,\n        from,\n        until,\n        company,\n        via,\n        role,\n        brief,\n        bulletPoints,\n        skills,\n        locationDescription\n      }\n    }\n  }\n}\n': PAGE_QUERY_RESULT;
   }
 }

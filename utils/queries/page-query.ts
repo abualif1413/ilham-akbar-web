@@ -59,6 +59,29 @@ const PAGE_QUERY = defineQuery(`
         minuteRead
       }
     },
+    _type == "selectedExpertise" => {
+      title,
+      expertises[]->{
+        _id,
+        baseField,
+        experiences[]->{
+          _id,
+          title,
+          from,
+          until,
+          role,
+          company,
+        },
+        relatedCaseStudy->{
+          _id,
+          title,
+          subTitle,
+        },
+        expertiseDescription,
+        expertiseDetail,
+        skills,
+      }
+    },
     _type == "pageHeading" => {
       heading,
       subHeading

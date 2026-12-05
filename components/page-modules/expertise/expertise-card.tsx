@@ -13,6 +13,7 @@ export default function ExpertiseCard({
   experiences,
   skills,
   relatedCaseStudy,
+  showDetail = true,
 }: Pick<
   EXPERTISE_QUERY_RESULT[number],
   | "baseField"
@@ -21,10 +22,10 @@ export default function ExpertiseCard({
   | "experiences"
   | "skills"
   | "relatedCaseStudy"
->) {
+> & { showDetail?: boolean }) {
   return (
     <section
-      className="scroll-mt-24 rounded-lg bg-surface-container-lowest border border-outline-variant/40 p-space-md md:p-space-lg flex flex-col gap-space-lg transition-colors hover:border-outline-variant"
+      className="w-full shrink-0 snap-start scroll-mt-24 p-space-md md:p-space-lg flex flex-col gap-space-lg"
       id="domain-01"
     >
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-space-md border-b border-outline-variant/30 pb-space-md">
@@ -55,7 +56,7 @@ export default function ExpertiseCard({
               {expertiseDescription}
             </ReactMarkdown>
           </div>
-          {experiences && experiences.length > 0 && (
+          {experiences && experiences.length > 0 && showDetail && (
             <div className="flex flex-col gap-space-sm pt-space-xs">
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-medium">
                 Experience / Production Roles
@@ -112,7 +113,7 @@ export default function ExpertiseCard({
               </>
             )}
           </div>
-          {relatedCaseStudy && (
+          {relatedCaseStudy && showDetail && (
             <Link
               href={`/case-study/${relatedCaseStudy._id}`}
               className="bg-surface-container p-space-md rounded-lg border border-outline-variant/30 flex flex-col gap-space-sm group hover:border-primary-container transition-all"
