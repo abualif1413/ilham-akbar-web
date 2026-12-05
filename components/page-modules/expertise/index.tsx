@@ -11,16 +11,23 @@ export default function ExpertisePageModule({
     <div className="flex flex-col w-full">
       <div className="max-w-[1120px] w-full mx-auto px-margin pb-space-xl flex flex-col gap-space-xl">
         <div className="flex flex-col gap-space-xl">
-          {expertise.map((exp) => (
-            <ExpertiseCard
-              key={exp._id}
-              baseField={exp.baseField}
-              expertiseDetail={exp.expertiseDetail}
-              expertiseDescription={exp.expertiseDescription}
-              experiences={exp.experiences}
-              skills={exp.skills}
-              relatedCaseStudy={exp.relatedCaseStudy}
-            />
+          {expertise.map((exp, index) => (
+            <>
+              <ExpertiseCard
+                baseField={exp.baseField}
+                expertiseDetail={exp.expertiseDetail}
+                expertiseDescription={exp.expertiseDescription}
+                experiences={exp.experiences}
+                skills={exp.skills}
+                relatedCaseStudy={exp.relatedCaseStudy}
+              />
+              {index < expertise.length - 1 && (
+                <div
+                  className="border-b border-outline-variant"
+                  key={exp._id}
+                />
+              )}
+            </>
           ))}
         </div>
       </div>

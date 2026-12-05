@@ -25,7 +25,7 @@ export default function ExpertiseCard({
 > & { showDetail?: boolean }) {
   return (
     <section
-      className="w-full shrink-0 snap-start scroll-mt-24 p-space-md md:p-space-lg flex flex-col gap-space-lg"
+      className="w-full shrink-0 snap-start scroll-mt-24 flex flex-col gap-space-lg"
       id="domain-01"
     >
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-space-md border-b border-outline-variant/30 pb-space-md">
