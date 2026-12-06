@@ -1,8 +1,6 @@
 import { CASE_STUDIES_QUERY_RESULT } from "@/sanity/lib/sanity.types";
-import PageHeading from "../dynamic-page/page-heading";
 import CaseStudyCard from "./case-study-card";
 import Pagination from "./pagination";
-import { Suspense } from "react";
 import CaseStudyCardSkeleton from "./case-study-card-sekelton";
 import PaginationSkeleton from "./pagination-sekelton";
 import ContainerTitle from "./container-title";
@@ -36,13 +34,12 @@ export default function CaseStudy({
                   />
                 ))}
           </div>
-          <Suspense>
-            {isLoading ? (
-              <PaginationSkeleton />
-            ) : (
-              <Pagination totalData={totalData ?? 0} />
-            )}
-          </Suspense>
+
+          {isLoading ? (
+            <PaginationSkeleton />
+          ) : (
+            <Pagination totalData={totalData ?? 0} />
+          )}
         </section>
       </div>
     </div>

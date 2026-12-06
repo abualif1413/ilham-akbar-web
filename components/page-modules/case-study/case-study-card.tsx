@@ -1,6 +1,7 @@
 import { urlFor } from "@/sanity/lib/image";
 import { CASE_STUDIES_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import { LucideClock } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function CaseStudyCard({
@@ -21,11 +22,13 @@ export default function CaseStudyCard({
         <div className="flex flex-col pb-space-md">
           <div className="w-full aspect-[16/10] overflow-hidden bg-surface-container-high relative">
             {featuredImage && featuredImage.asset && (
-              <img
-                className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-all duration-300 object-cover"
-                alt={featuredImage.alt}
+              <Image
+                className="object-cover"
+                alt={featuredImage.alt ?? ""}
                 src={urlFor(featuredImage.asset).url()}
                 fetchPriority={priority ? "high" : "auto"}
+                loading={priority ? "eager" : "lazy"}
+                fill
               />
             )}
           </div>
