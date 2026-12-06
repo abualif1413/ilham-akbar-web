@@ -13,12 +13,12 @@ export default function ContentOverview({
   }
 
   return (
-    <section className="content-visibility-auto w-full mx-auto px-margin mb-16 max-w-[1120px]">
+    <section className="w-full mx-auto px-margin mb-16 max-w-[1120px]">
       <div className="bg-surface-container-low rounded-xl p-8 shadow-sm flex flex-col gap-6">
         {overview.map((ovw, index) => {
           return (
             <Fragment key={ovw._key}>
-              <div className="flex flex-col gap-1">
+              <div className="content-visibility-auto flex flex-col gap-1">
                 <span className="font-label-md text-label-md text-primary uppercase tracking-wider">
                   {ovw.overviewItemTitle}
                 </span>

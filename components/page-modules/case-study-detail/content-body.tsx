@@ -69,7 +69,7 @@ export default function ContentBody({
         mainContent={mainContent}
         visitedSection={visitedSection}
       />
-      <article className="lg:col-span-9 max-w-full flex flex-col gap-8">
+      <article className="content-visibility-auto lg:col-span-9 max-w-full flex flex-col gap-8">
         {mainContent.map((content) => {
           return (
             <Fragment key={content._key}>
