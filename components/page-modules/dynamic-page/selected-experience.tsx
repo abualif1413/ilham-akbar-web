@@ -1,3 +1,4 @@
+import ListView from "@/components/shared/list-view";
 import { format } from "date-fns";
 import { LucideChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -21,6 +22,10 @@ export default function SelectedExperience({
   title,
   experiences,
 }: SelectedExperienceProps) {
+  if (!experiences) {
+    return null;
+  }
+
   return (
     <section
       className="mx-auto w-full max-w-[1120px] px-margin pt-[112px]"
@@ -37,12 +42,12 @@ export default function SelectedExperience({
           View full history <LucideChevronRight />
         </Link>
       </div>
-      <div className="flex flex-col border-outline-variant">
-        {experiences?.map((experience) => (
-          <article
-            className="flex flex-col gap-space-sm border-b border-outline-variant py-space-lg"
-            key={experience._id}
-          >
+      <ListView
+        items={experiences}
+        gap="lg"
+        keyField="_id"
+        renderElement={(experience) => (
+          <article className="flex flex-col gap-space-sm" key={experience._id}>
             <div className="flex flex-col justify-between gap-space-xs sm:flex-row sm:items-baseline">
               <div className="flex flex-col gap-0.5">
                 <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
@@ -54,8 +59,7 @@ export default function SelectedExperience({
               </div>
               {experience.from && experience.until && (
                 <span className="font-label-md text-label-md text-on-surface-variant">
-                  {format(experience.from, "MMM yyyy")} –{" "}
-                  {format(experience.until, "MMM yyyy")}
+                  {`${format(experience.from, "MMM yyyy")} - ${format(experience.until, "MMM yyyy")}`}
                 </span>
               )}
             </div>
@@ -79,8 +83,8 @@ export default function SelectedExperience({
               ))}
             </div>
           </article>
-        ))}
-      </div>
+        )}
+      />
     </section>
   );
 }

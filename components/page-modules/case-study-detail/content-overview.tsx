@@ -13,7 +13,7 @@ export default function ContentOverview({
   }
 
   return (
-    <section className="w-full mx-auto px-margin mb-16 max-w-[1120px]">
+    <section className="content-visibility-auto w-full mx-auto px-margin mb-16 max-w-[1120px]">
       <div className="bg-surface-container-low rounded-xl p-8 shadow-sm flex flex-col gap-6">
         {overview.map((ovw, index) => {
           return (

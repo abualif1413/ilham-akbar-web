@@ -13,7 +13,7 @@ export default function RelatedCaseStudy({
   }
 
   return (
-    <section className="w-full max-w-[1120px] mx-auto pb-20">
+    <section className="content-visibility-auto w-full max-w-[1120px] mx-auto pb-20">
       <div className="h-px w-full bg-surface-container-highest mb-8"></div>
       <Link
         className="group block bg-surface-container-low hover:bg-surface-container transition-colors rounded-xl p-8 shadow-sm"

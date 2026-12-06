@@ -75,9 +75,9 @@ export default function AIAssistant() {
     >
       <div
         className={classNames(
-          "max-w-[calc(100vw-3rem)] rounded-2xl bg-[#faf8f5] border border-stone-200 shadow-2xl overflow-hidden flex flex-col transition-all duration-300 w-[450px] h-[600px] max-h-[85vh]",
+          "content-visibility-auto max-w-[calc(100vw-3rem)] rounded-2xl bg-[#faf8f5] border border-stone-200 shadow-2xl overflow-hidden flex flex-col transition-all duration-300 w-[450px] h-[600px] max-h-[85vh]",
           {
-            "hidden content-visibility-auto": !isShow,
+            hidden: !isShow,
           },
         )}
         id="fab-ai-flyout"

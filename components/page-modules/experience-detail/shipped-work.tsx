@@ -1,3 +1,4 @@
+import ListView from "@/components/shared/list-view";
 import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import { LucideSquareArrowUpRightExit } from "lucide-react";
 import Image from "next/image";
@@ -94,8 +95,12 @@ export default function ShippedWork({
         </p>
       </div>
 
-      <div className="flex flex-col gap-space-md">
-        {shippedWork?.map((work) => (
+      <ListView
+        items={shippedWork}
+        keyField="_key"
+        gap="md"
+        hasSeparator={false}
+        renderElement={(work) => (
           <ShippedCard
             key={work._key}
             url={work.url}
@@ -103,8 +108,8 @@ export default function ShippedWork({
             description={work.description}
             ogImage={work.ogImage}
           />
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }

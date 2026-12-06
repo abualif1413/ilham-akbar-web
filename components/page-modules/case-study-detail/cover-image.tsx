@@ -8,7 +8,7 @@ export default function CoverImage({
     return null;
   }
   return (
-    <figure className="w-full max-w-[1120px] mx-auto px-margin mb-16 flex flex-col gap-3">
+    <figure className="content-visibility-auto w-full max-w-[1120px] mx-auto px-margin mb-16 flex flex-col gap-3">
       <div className="w-full overflow-hidden rounded-xl border border-outline-variant shadow-sm">
         <img
           className="w-full h-80 md:h-auto object-cover"

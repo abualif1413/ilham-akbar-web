@@ -16,7 +16,7 @@ export default function CaseStudyCard({
   "fieldOfStudy" | "minuteRead" | "title" | "subTitle" | "featuredImage" | "_id"
 > & { priority?: boolean }) {
   return (
-    <article className="group flex flex-col justify-between bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm hover:shadow-md transition-all active:scale-[0.985] active:bg-surface-container-low active:border-primary/40 duration-150 cursor-pointer">
+    <article className="content-visibility-auto group flex flex-col justify-between bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm hover:shadow-md transition-all active:scale-[0.985] active:bg-surface-container-low active:border-primary/40 duration-150 cursor-pointer">
       <Link href={`/case-study/${_id}`}>
         <div className="flex flex-col pb-space-md">
           <div className="w-full aspect-[16/10] overflow-hidden bg-surface-container-high relative">

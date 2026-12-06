@@ -1,6 +1,7 @@
 import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import ShippedWork from "./shipped-work";
 import AccordionResumePoint from "./accordion-resume-point";
+import ListView from "@/components/shared/list-view";
 
 export default function Resume({
   brief,
@@ -29,15 +30,19 @@ export default function Resume({
           <h2 className="font-headline-sm text-headline-sm text-on-surface">
             Key Engineering Achievements
           </h2>
-          <div className="flex flex-col border-t border-outline-variant/40">
-            {detailBulletPoints.map((point) => (
+          <ListView
+            items={detailBulletPoints}
+            keyField="_key"
+            gap="nogap"
+            hasSeparator={false}
+            renderElement={(point) => (
               <AccordionResumePoint
                 key={point._key}
                 sectionName={point.sectionName}
                 points={point.points}
               />
-            ))}
-          </div>
+            )}
+          />
         </div>
       )}
 
