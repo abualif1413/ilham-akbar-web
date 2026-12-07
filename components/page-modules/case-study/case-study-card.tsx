@@ -25,9 +25,13 @@ export default function CaseStudyCard({
               <Image
                 className="object-cover"
                 alt={featuredImage.alt ?? ""}
-                src={urlFor(featuredImage.asset).url()}
+                src={urlFor(featuredImage.asset)
+                  .width(800)
+                  .auto("format")
+                  .url()}
                 fetchPriority={priority ? "high" : "auto"}
                 loading={priority ? "eager" : "lazy"}
+                sizes="(max-width: 768px) 100vw, 33vw"
                 fill
               />
             )}
