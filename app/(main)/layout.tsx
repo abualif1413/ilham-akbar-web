@@ -4,21 +4,22 @@ import Navbar from "@/components/layouts/navbar";
 import Footer from "@/components/layouts/footer";
 import dynamic from "next/dynamic";
 
+const AIAssistant = dynamic(
+  () => import("../../components/shared/ai-assistant"),
+  {
+    loading: () => (
+      <p className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 font-sans">
+        Loading AI assistant...
+      </p>
+    ),
+  },
+);
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const AIAssistant = dynamic(
-    () => import("../../components/shared/ai-assistant"),
-    {
-      loading: () => (
-        <p className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 font-sans">
-          Loading AI assistant...
-        </p>
-      ),
-    },
-  );
   return (
     <>
       <Analytics />

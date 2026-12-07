@@ -1,5 +1,5 @@
 import Carousel from "@/components/shared/carousel";
-import { LucideChevronRight, LucideMinus } from "lucide-react";
+import { LucideChevronRight } from "lucide-react";
 import Link from "next/link";
 import ExpertiseCard from "../expertise/expertise-card";
 

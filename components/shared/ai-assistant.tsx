@@ -10,7 +10,6 @@ import {
   LucideArrowUp,
   LucideBotMessageSquare,
   LucideMessageCircle,
-  LucideSparkles,
   LucideX,
 } from "lucide-react";
 import {
@@ -23,6 +22,8 @@ import {
 import { partsToMessage } from "@/utils/chat-utils";
 import { MDComponentPlugin } from "./plugins";
 
+const chatId = `chat-${Math.random().toString(36).substring(2, 9)}`;
+
 export default function AIAssistant() {
   const [prompt, setPrompt] = useState("");
   const [isShow, setIsShow] = useState(false);
@@ -30,11 +31,6 @@ export default function AIAssistant() {
 
   const CHAR_PER_ROW = 45;
   const MAX_ROW = 5;
-
-  const chatId = useMemo(
-    () => `chat-${Math.random().toString(36).substring(2, 9)}`,
-    [],
-  );
 
   const promptRows = useMemo(() => {
     const numOfReturn = prompt.split("\n").length - 1;

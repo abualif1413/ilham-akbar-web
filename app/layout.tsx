@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import IconFont from "@/components/shared/icon-font";
 import { BASE_URL, OG_IMAGE } from "@/utils/constants";
 
 export const metadata: Metadata = {

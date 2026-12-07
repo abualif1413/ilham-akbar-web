@@ -63,7 +63,7 @@ export const POST = async (req: Request) => {
       ${JSON.stringify(experienceData)}
       </career_history>`;
 
-    let LLMModel =
+    const LLMModel =
       process.env.NODE_ENV === "production"
         ? (() => {
             const google = createGoogleGenerativeAI({

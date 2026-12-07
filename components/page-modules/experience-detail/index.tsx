@@ -9,7 +9,6 @@ import { LucideChevronLeft } from "lucide-react";
 export default function ExperienceDetail({
   brief,
   company,
-  bulletPoints,
   detailBulletPoints,
   from,
   role,

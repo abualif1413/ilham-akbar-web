@@ -1,8 +1,7 @@
 "use client";
 
-import { DETAIL_EXPERIENCE_QUERY_RESULT } from "@/sanity/lib/sanity.types";
 import classNames from "classnames";
-import { LucideChevronDown, LucidePlus } from "lucide-react";
+import { LucideChevronDown } from "lucide-react";
 import { useState } from "react";
 
 export default function AccordionResumePoint({
